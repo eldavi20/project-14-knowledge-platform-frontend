@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { AdminErrorBoundary } from '@/components/admin/AdminErrorBoundary';
 import { DocumentList } from '@/components/admin/DocumentList';
 import { AuditLog } from '@/components/admin/AuditLog';
 import { MetricsDashboard } from '@/components/admin/MetricsDashboard';
@@ -41,19 +42,21 @@ export default function AdminDashboardPage() {
 
       {/* Tab Content Area */}
       <div className="mt-6">
-        {activeTab === 'documents' && <DocumentList />}
-        {activeTab === 'access-control' && (
-          <div className="p-6 bg-white rounded-lg border border-gray-200 text-gray-500">
-            Access Control matrix component coming soon.
-          </div>
-        )}
-        {activeTab === 'ingestion-sources' && (
-          <div className="p-6 bg-white rounded-lg border border-gray-200 text-gray-500">
-            Ingestion Sources component coming soon.
-          </div>
-        )}
-        {activeTab === 'audit-logs' && <AuditLog />}
-        {activeTab === 'metrics' && <MetricsDashboard />}
+        <AdminErrorBoundary key={activeTab}>
+          {activeTab === 'documents' && <DocumentList />}
+          {activeTab === 'access-control' && (
+            <div className="p-6 bg-white rounded-lg border border-gray-200 text-gray-500">
+              Access Control matrix component coming soon.
+            </div>
+          )}
+          {activeTab === 'ingestion-sources' && (
+            <div className="p-6 bg-white rounded-lg border border-gray-200 text-gray-500">
+              Ingestion Sources component coming soon.
+            </div>
+          )}
+          {activeTab === 'audit-logs' && <AuditLog />}
+          {activeTab === 'metrics' && <MetricsDashboard />}
+        </AdminErrorBoundary>
       </div>
     </div>
   );

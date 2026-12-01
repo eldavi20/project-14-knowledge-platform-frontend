@@ -87,14 +87,22 @@ export function DocumentList() {
 
     void fetchAdminDocuments()
       .then((response) => {
-        if (cancelled || !isMountedRef.current || currentRequestId !== requestIdRef.current) {
+        if (
+          cancelled ||
+          !isMountedRef.current ||
+          currentRequestId !== requestIdRef.current
+        ) {
           return;
         }
         setDocuments(response.documents);
         setTotal(response.total);
       })
       .catch((err) => {
-        if (cancelled || !isMountedRef.current || currentRequestId !== requestIdRef.current) {
+        if (
+          cancelled ||
+          !isMountedRef.current ||
+          currentRequestId !== requestIdRef.current
+        ) {
           return;
         }
         const message =
@@ -104,7 +112,11 @@ export function DocumentList() {
         setError(message);
       })
       .finally(() => {
-        if (!cancelled && isMountedRef.current && currentRequestId === requestIdRef.current) {
+        if (
+          !cancelled &&
+          isMountedRef.current &&
+          currentRequestId === requestIdRef.current
+        ) {
           setIsLoading(false);
           setIsRefreshing(false);
         }

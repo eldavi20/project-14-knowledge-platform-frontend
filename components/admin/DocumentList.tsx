@@ -52,13 +52,9 @@ export function DocumentList() {
     };
   }, []);
 
-  const loadDocuments = useCallback(async (isInitial = false) => {
+  const refreshDocuments = useCallback(async () => {
     const currentRequestId = ++requestIdRef.current;
-    if (isInitial) {
-      setIsLoading(true);
-    } else {
-      setIsRefreshing(true);
-    }
+    setIsRefreshing(true);
     setError(null);
 
     try {
@@ -86,8 +82,38 @@ export function DocumentList() {
   }, []);
 
   useEffect(() => {
-    void loadDocuments(true);
-  }, [loadDocuments]);
+    let cancelled = false;
+    const currentRequestId = ++requestIdRef.current;
+
+    void fetchAdminDocuments()
+      .then((response) => {
+        if (cancelled || !isMountedRef.current || currentRequestId !== requestIdRef.current) {
+          return;
+        }
+        setDocuments(response.documents);
+        setTotal(response.total);
+      })
+      .catch((err) => {
+        if (cancelled || !isMountedRef.current || currentRequestId !== requestIdRef.current) {
+          return;
+        }
+        const message =
+          err instanceof Error
+            ? err.message
+            : 'Unable to load ingested documents.';
+        setError(message);
+      })
+      .finally(() => {
+        if (!cancelled && isMountedRef.current && currentRequestId === requestIdRef.current) {
+          setIsLoading(false);
+          setIsRefreshing(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   if (isLoading) {
     return (
@@ -105,7 +131,7 @@ export function DocumentList() {
       <AdminErrorState
         title="Failed to load documents"
         message={error}
-        onRetry={() => void loadDocuments(false)}
+        onRetry={() => void refreshDocuments()}
         isRetrying={isRefreshing}
       />
     );
@@ -118,7 +144,7 @@ export function DocumentList() {
         description="Ingested documents and their ACL group assignments will appear here once synced."
         icon={<FileText className="size-6" />}
         actionLabel="Refresh"
-        onAction={() => void loadDocuments(false)}
+        onAction={() => void refreshDocuments()}
       />
     );
   }
@@ -150,7 +176,7 @@ export function DocumentList() {
           size="sm"
           disabled={isRefreshing}
           data-testid="document-refresh-button"
-          onClick={() => void loadDocuments(false)}
+          onClick={() => void refreshDocuments()}
         >
           <RefreshCw
             className={cn('size-3.5', isRefreshing && 'animate-spin')}

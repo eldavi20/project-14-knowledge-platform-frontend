@@ -195,7 +195,7 @@ project-14-knowledge-platform-frontend/                ← (Next.js + shadcn/ui)
 │   │   ├── MessageList.tsx           ← Message list (Phase 3)
 │   │   ├── ChunkCard.tsx             ← Retrieved chunk display (Phase 3)
 │   │   ├── MessageBubble.tsx
-│   │   ├── CitationLink.tsx          ← Clickable citation (Phase 5)
+│   │   ├── CitationLink.tsx          ← Links answer citations to retrieved chunks (Phase 5)
 │   │   ├── SourcePanel.tsx           ← Source side panel (Phase 5)
 │   │   ├── RefusalMessage.tsx        ← Refusal display (Phase 5)
 │   │   ├── FreshnessWarning.tsx      ← Freshness banner + badge (Phase 6)

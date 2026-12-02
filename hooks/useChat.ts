@@ -58,6 +58,7 @@ export function useChat(options?: UseChatOptions) {
           role: 'assistant',
           content: response.content,
           citations: response.citations,
+          warnings: response.warnings ?? [],
           createdAt: response.created_at,
         };
 
@@ -72,6 +73,7 @@ export function useChat(options?: UseChatOptions) {
           role: 'assistant',
           content: 'Unable to retrieve a response for your query.',
           citations: [],
+          warnings: [],
           createdAt: new Date().toISOString(),
           error: errorMessage,
         };

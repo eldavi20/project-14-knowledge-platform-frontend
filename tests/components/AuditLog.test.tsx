@@ -115,6 +115,10 @@ describe('AuditLog', () => {
     expect(rows[1]).toHaveTextContent('3 chunks');
     expect(rows[1]).toHaveTextContent('310 ms');
 
+    const hashes = screen.getAllByTestId('audit-query-hash');
+    expect(hashes[0]).toHaveAttribute('title', pageOneResponse.logs[0].query_hash);
+    expect(hashes[1]).toHaveAttribute('title', pageOneResponse.logs[1].query_hash);
+
     const badges = screen.getAllByTestId('audit-decision-badge');
     expect(badges[0]).toHaveTextContent('blocked');
     expect(badges[1]).toHaveTextContent('allowed');

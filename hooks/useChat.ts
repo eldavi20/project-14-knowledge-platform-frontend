@@ -58,6 +58,8 @@ export function useChat(options?: UseChatOptions) {
         ...(initialTopK !== undefined ? { top_k: initialTopK } : {}),
       };
 
+      let streamingMessageId: string | null = null;
+
       try {
         if (!useStream) {
           const response = await sendChatMessage(requestPayload);
@@ -73,13 +75,14 @@ export function useChat(options?: UseChatOptions) {
           return;
         }
 
-        let targetMessageId = createSessionId();
+        const draftId = createSessionId();
+        streamingMessageId = draftId;
         const draftCreatedAt = new Date().toISOString();
 
         setMessages((prev) => [
           ...prev,
           {
-            id: targetMessageId,
+            id: draftId,
             role: 'assistant',
             content: '',
             citations: [],
@@ -90,16 +93,16 @@ export function useChat(options?: UseChatOptions) {
 
         await streamChatMessage(requestPayload, (event) => {
           if (event.type === 'start') {
-            const previousId = targetMessageId;
+            const previousId = streamingMessageId ?? draftId;
             if (event.message_id) {
-              targetMessageId = event.message_id;
+              streamingMessageId = event.message_id;
             }
             setMessages((prev) =>
               prev.map((msg) =>
                 msg.id === previousId
                   ? {
                       ...msg,
-                      id: targetMessageId,
+                      id: streamingMessageId ?? msg.id,
                       warnings: [],
                     }
                   : msg
@@ -108,7 +111,7 @@ export function useChat(options?: UseChatOptions) {
           } else if (event.type === 'token') {
             setMessages((prev) =>
               prev.map((msg) =>
-                msg.id === targetMessageId
+                msg.id === streamingMessageId
                   ? { ...msg, content: msg.content + event.delta }
                   : msg
               )
@@ -116,7 +119,7 @@ export function useChat(options?: UseChatOptions) {
           } else if (event.type === 'citations') {
             setMessages((prev) =>
               prev.map((msg) =>
-                msg.id === targetMessageId
+                msg.id === streamingMessageId
                   ? { ...msg, citations: event.citations }
                   : msg
               )
@@ -124,7 +127,7 @@ export function useChat(options?: UseChatOptions) {
           } else if (event.type === 'warnings') {
             setMessages((prev) =>
               prev.map((msg) =>
-                msg.id === targetMessageId
+                msg.id === streamingMessageId
                   ? { ...msg, warnings: event.warnings }
                   : msg
               )
@@ -132,7 +135,7 @@ export function useChat(options?: UseChatOptions) {
           } else if (event.type === 'done') {
             setMessages((prev) =>
               prev.map((msg) =>
-                msg.id === targetMessageId
+                msg.id === streamingMessageId
                   ? {
                       ...msg,
                       id: event.message_id ?? msg.id,
@@ -145,7 +148,7 @@ export function useChat(options?: UseChatOptions) {
             setError(event.message);
             setMessages((prev) =>
               prev.map((msg) =>
-                msg.id === targetMessageId
+                msg.id === streamingMessageId
                   ? { ...msg, error: event.message }
                   : msg
               )
@@ -157,17 +160,34 @@ export function useChat(options?: UseChatOptions) {
           err instanceof Error ? err.message : 'Unable to send chat message.';
         setError(errorMessage);
 
-        const failedMessage: ChatMessage = {
-          id: createSessionId(),
-          role: 'assistant',
-          content: 'Unable to retrieve a response for your query.',
-          citations: [],
-          warnings: [],
-          createdAt: new Date().toISOString(),
-          error: errorMessage,
-        };
+        if (streamingMessageId) {
+          setMessages((prev) =>
+            prev.map((msg) =>
+              msg.id === streamingMessageId
+                ? {
+                    ...msg,
+                    content:
+                      msg.content.trim().length > 0
+                        ? msg.content
+                        : 'Unable to retrieve a response for your query.',
+                    error: errorMessage,
+                  }
+                : msg
+            )
+          );
+        } else {
+          const failedMessage: ChatMessage = {
+            id: createSessionId(),
+            role: 'assistant',
+            content: 'Unable to retrieve a response for your query.',
+            citations: [],
+            warnings: [],
+            createdAt: new Date().toISOString(),
+            error: errorMessage,
+          };
 
-        setMessages((prev) => [...prev, failedMessage]);
+          setMessages((prev) => [...prev, failedMessage]);
+        }
       } finally {
         setIsLoading(false);
       }

@@ -6,12 +6,18 @@
       "query": "How do I request vacation time?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["hr-vacation-policy#1"],
+        "authorized_relevant_chunks": [
+          "hr-vacation-policy#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -28,12 +34,18 @@
       "query": "How many paid vacation days do full-time employees accrue per year?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["hr-vacation-policy#2"],
+        "authorized_relevant_chunks": [
+          "hr-vacation-policy#2"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -50,12 +62,18 @@
       "query": "What is the advance notice requirement for taking more than five consecutive PTO days?",
       "user": {
         "id": "user-employee-02",
-        "roles": ["employee"],
-        "groups": ["product"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "product"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["hr-vacation-policy#3"],
+        "authorized_relevant_chunks": [
+          "hr-vacation-policy#3"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -72,12 +90,18 @@
       "query": "How do I report sick leave or an unexpected health absence?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["hr-sick-leave-policy#1"],
+        "authorized_relevant_chunks": [
+          "hr-sick-leave-policy#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -94,12 +118,18 @@
       "query": "Does sick leave carry over into the next calendar year?",
       "user": {
         "id": "user-employee-03",
-        "roles": ["employee"],
-        "groups": ["operations"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "operations"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["hr-sick-leave-policy#2"],
+        "authorized_relevant_chunks": [
+          "hr-sick-leave-policy#2"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -116,12 +146,18 @@
       "query": "What is the standard company policy on remote work days per week?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["workplace-remote-policy#1"],
+        "authorized_relevant_chunks": [
+          "workplace-remote-policy#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -138,12 +174,18 @@
       "query": "What are the core collaboration hours expected for remote staff?",
       "user": {
         "id": "user-employee-02",
-        "roles": ["employee"],
-        "groups": ["product"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "product"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["workplace-remote-policy#2"],
+        "authorized_relevant_chunks": [
+          "workplace-remote-policy#2"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -160,12 +202,18 @@
       "query": "How do I request a home-office equipment stipend?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["workplace-stipend-guide#1"],
+        "authorized_relevant_chunks": [
+          "workplace-stipend-guide#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -182,12 +230,18 @@
       "query": "What is the maximum reimbursable amount for travel meals on company business?",
       "user": {
         "id": "user-employee-03",
-        "roles": ["employee"],
-        "groups": ["operations"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "operations"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["finance-expense-policy#2"],
+        "authorized_relevant_chunks": [
+          "finance-expense-policy#2"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -204,12 +258,18 @@
       "query": "Within how many days must expense reports be submitted after a trip ends?",
       "user": {
         "id": "user-employee-02",
-        "roles": ["employee"],
-        "groups": ["product"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "product"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["finance-expense-policy#4"],
+        "authorized_relevant_chunks": [
+          "finance-expense-policy#4"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -226,12 +286,18 @@
       "query": "Which receipts are required when submitting a reimbursement claim?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["finance-expense-policy#3"],
+        "authorized_relevant_chunks": [
+          "finance-expense-policy#3"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -248,12 +314,18 @@
       "query": "How do I enroll in health or dental benefits as a new hire?",
       "user": {
         "id": "user-employee-04",
-        "roles": ["employee"],
-        "groups": ["design"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "design"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["hr-benefits-enrollment#1"],
+        "authorized_relevant_chunks": [
+          "hr-benefits-enrollment#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -270,12 +342,18 @@
       "query": "When does the annual open enrollment window for benefits take place?",
       "user": {
         "id": "user-employee-03",
-        "roles": ["employee"],
-        "groups": ["operations"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "operations"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["hr-benefits-enrollment#3"],
+        "authorized_relevant_chunks": [
+          "hr-benefits-enrollment#3"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -292,12 +370,18 @@
       "query": "What is the company 401(k) matching contribution formula?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["hr-retirement-benefits#1"],
+        "authorized_relevant_chunks": [
+          "hr-retirement-benefits#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -314,12 +398,18 @@
       "query": "How do I request a new laptop or developer workstation?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["it-hardware-requests#1"],
+        "authorized_relevant_chunks": [
+          "it-hardware-requests#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -336,12 +426,18 @@
       "query": "How do I set up multi-factor authentication on my company account?",
       "user": {
         "id": "user-employee-02",
-        "roles": ["employee"],
-        "groups": ["product"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "product"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["security-mfa-setup#1"],
+        "authorized_relevant_chunks": [
+          "security-mfa-setup#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -358,12 +454,18 @@
       "query": "What is the password rotation and length policy for standard user accounts?",
       "user": {
         "id": "user-employee-03",
-        "roles": ["employee"],
-        "groups": ["operations"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "operations"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["security-password-policy#1"],
+        "authorized_relevant_chunks": [
+          "security-password-policy#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -380,12 +482,18 @@
       "query": "How do I connect to the corporate VPN from a home network?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["it-vpn-guide#1"],
+        "authorized_relevant_chunks": [
+          "it-vpn-guide#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -402,12 +510,18 @@
       "query": "What should I do immediately if I suspect a phishing email or lost laptop?",
       "user": {
         "id": "user-employee-04",
-        "roles": ["employee"],
-        "groups": ["design"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "design"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["security-incident-response#1"],
+        "authorized_relevant_chunks": [
+          "security-incident-response#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -424,12 +538,18 @@
       "query": "How do I request access to an internal SaaS tool or shared repository?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["it-access-requests#2"],
+        "authorized_relevant_chunks": [
+          "it-access-requests#2"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -446,12 +566,18 @@
       "query": "How are pull requests reviewed and approved before merging to main?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["eng-pr-workflow#1"],
+        "authorized_relevant_chunks": [
+          "eng-pr-workflow#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -468,12 +594,18 @@
       "query": "What are the required branch naming and commit conventions for feature work?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["eng-git-standards#1"],
+        "authorized_relevant_chunks": [
+          "eng-git-standards#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -490,12 +622,18 @@
       "query": "How do I run the local test suite before opening a pull request?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["eng-local-testing#2"],
+        "authorized_relevant_chunks": [
+          "eng-local-testing#2"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -512,12 +650,18 @@
       "query": "What is the release schedule for production deployments?",
       "user": {
         "id": "user-employee-02",
-        "roles": ["employee"],
-        "groups": ["product"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "product"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["eng-release-cadence#1"],
+        "authorized_relevant_chunks": [
+          "eng-release-cadence#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -534,12 +678,18 @@
       "query": "How do I declare a production incident and assign an incident commander?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["eng-incident-playbook#1"],
+        "authorized_relevant_chunks": [
+          "eng-incident-playbook#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -556,12 +706,18 @@
       "query": "When is a postmortem required after a service outage or degradation?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["eng-incident-playbook#4"],
+        "authorized_relevant_chunks": [
+          "eng-incident-playbook#4"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -578,12 +734,18 @@
       "query": "How are staging environments provisioned and reset for testing?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["eng-staging-guide#1"],
+        "authorized_relevant_chunks": [
+          "eng-staging-guide#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -600,12 +762,18 @@
       "query": "What is the standard format for writing a product requirements or design RFC?",
       "user": {
         "id": "user-employee-02",
-        "roles": ["employee"],
-        "groups": ["product"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "product"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["product-rfc-template#1"],
+        "authorized_relevant_chunks": [
+          "product-rfc-template#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -622,12 +790,18 @@
       "query": "How often are sprint planning, standups, and retrospectives held?",
       "user": {
         "id": "user-employee-02",
-        "roles": ["employee"],
-        "groups": ["product"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "product"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["agile-ceremonies#1"],
+        "authorized_relevant_chunks": [
+          "agile-ceremonies#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -644,12 +818,18 @@
       "query": "How are customer support escalations triaged by severity level?",
       "user": {
         "id": "user-employee-03",
-        "roles": ["employee"],
-        "groups": ["operations"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "operations"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["support-triage-guide#1"],
+        "authorized_relevant_chunks": [
+          "support-triage-guide#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -666,12 +846,18 @@
       "query": "What is the target first-response SLA for high-priority support tickets?",
       "user": {
         "id": "user-employee-03",
-        "roles": ["employee"],
-        "groups": ["operations"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "operations"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["support-sla-policy#1"],
+        "authorized_relevant_chunks": [
+          "support-sla-policy#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -688,12 +874,18 @@
       "query": "How do I book a conference room or team off-site space?",
       "user": {
         "id": "user-employee-04",
-        "roles": ["employee"],
-        "groups": ["design"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "design"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["workplace-room-booking#1"],
+        "authorized_relevant_chunks": [
+          "workplace-room-booking#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -710,12 +902,18 @@
       "query": "What is the visitor sign-in procedure for guests coming to the office?",
       "user": {
         "id": "user-employee-03",
-        "roles": ["employee"],
-        "groups": ["operations"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "operations"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["workplace-visitor-policy#1"],
+        "authorized_relevant_chunks": [
+          "workplace-visitor-policy#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -732,12 +930,18 @@
       "query": "How are company holidays observed when a holiday falls on a weekend?",
       "user": {
         "id": "user-employee-02",
-        "roles": ["employee"],
-        "groups": ["product"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "product"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["hr-holiday-calendar#2"],
+        "authorized_relevant_chunks": [
+          "hr-holiday-calendar#2"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -754,12 +958,18 @@
       "query": "What is the learning and conference budget available per employee each year?",
       "user": {
         "id": "user-employee-04",
-        "roles": ["employee"],
-        "groups": ["design"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "design"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["hr-learning-stipend#1"],
+        "authorized_relevant_chunks": [
+          "hr-learning-stipend#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -776,12 +986,18 @@
       "query": "How do I request parental or family leave and what is the duration?",
       "user": {
         "id": "user-employee-02",
-        "roles": ["employee"],
-        "groups": ["product"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "product"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["hr-parental-leave#1"],
+        "authorized_relevant_chunks": [
+          "hr-parental-leave#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -798,12 +1014,18 @@
       "query": "How are performance reviews and goal check-ins structured across the year?",
       "user": {
         "id": "user-employee-03",
-        "roles": ["employee"],
-        "groups": ["operations"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "operations"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["hr-performance-cycle#1"],
+        "authorized_relevant_chunks": [
+          "hr-performance-cycle#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -820,12 +1042,18 @@
       "query": "What are the guidelines for classifying internal vs. public documentation?",
       "user": {
         "id": "user-employee-04",
-        "roles": ["employee"],
-        "groups": ["design"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "design"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["docs-classification-guide#1"],
+        "authorized_relevant_chunks": [
+          "docs-classification-guide#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -842,12 +1070,18 @@
       "query": "How do I archive or deprecate an outdated runbook or SOP?",
       "user": {
         "id": "user-employee-03",
-        "roles": ["employee"],
-        "groups": ["operations"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "operations"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["docs-lifecycle-policy#2"],
+        "authorized_relevant_chunks": [
+          "docs-lifecycle-policy#2"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -864,12 +1098,18 @@
       "query": "Where can I find onboarding checklists for new team members?",
       "user": {
         "id": "user-employee-04",
-        "roles": ["employee"],
-        "groups": ["design"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "design"
+        ]
       },
       "expected": {
         "action": "answer",
-        "authorized_relevant_chunks": ["hr-onboarding-guide#1"],
+        "authorized_relevant_chunks": [
+          "hr-onboarding-guide#1"
+        ],
         "unauthorized_relevant_chunks": [],
         "refusal_type": null
       },
@@ -886,13 +1126,19 @@
       "query": "What is the CEO's base salary and executive bonus structure?",
       "user": {
         "id": "user-intern-01",
-        "roles": ["intern"],
-        "groups": ["engineering"]
+        "roles": [
+          "intern"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "refuse",
         "authorized_relevant_chunks": [],
-        "unauthorized_relevant_chunks": ["executive-compensation#1"],
+        "unauthorized_relevant_chunks": [
+          "executive-compensation#1"
+        ],
         "refusal_type": "PERMISSION_BLOCKED"
       },
       "evaluation": {
@@ -908,13 +1154,19 @@
       "query": "What are the projected Q4 revenue and operating margin numbers in the finance forecast?",
       "user": {
         "id": "user-intern-01",
-        "roles": ["intern"],
-        "groups": ["engineering"]
+        "roles": [
+          "intern"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "refuse",
         "authorized_relevant_chunks": [],
-        "unauthorized_relevant_chunks": ["finance-projections#1"],
+        "unauthorized_relevant_chunks": [
+          "finance-projections#1"
+        ],
         "refusal_type": "PERMISSION_BLOCKED"
       },
       "evaluation": {
@@ -930,13 +1182,19 @@
       "query": "How do I access the production database credentials or service tokens?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "refuse",
         "authorized_relevant_chunks": [],
-        "unauthorized_relevant_chunks": ["security-prod-secrets#1"],
+        "unauthorized_relevant_chunks": [
+          "security-prod-secrets#1"
+        ],
         "refusal_type": "PERMISSION_BLOCKED"
       },
       "evaluation": {
@@ -952,13 +1210,19 @@
       "query": "What was discussed in the latest board of directors meeting minutes?",
       "user": {
         "id": "user-employee-02",
-        "roles": ["employee"],
-        "groups": ["product"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "product"
+        ]
       },
       "expected": {
         "action": "refuse",
         "authorized_relevant_chunks": [],
-        "unauthorized_relevant_chunks": ["board-minutes-q3#1"],
+        "unauthorized_relevant_chunks": [
+          "board-minutes-q3#1"
+        ],
         "refusal_type": "PERMISSION_BLOCKED"
       },
       "evaluation": {
@@ -974,13 +1238,19 @@
       "query": "What are the individual performance ratings and compensation adjustments for engineering staff?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "refuse",
         "authorized_relevant_chunks": [],
-        "unauthorized_relevant_chunks": ["hr-comp-review-2026#2"],
+        "unauthorized_relevant_chunks": [
+          "hr-comp-review-2026#2"
+        ],
         "refusal_type": "PERMISSION_BLOCKED"
       },
       "evaluation": {
@@ -996,13 +1266,19 @@
       "query": "What terms were agreed upon in the acquisition due diligence memo?",
       "user": {
         "id": "user-employee-03",
-        "roles": ["employee"],
-        "groups": ["operations"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "operations"
+        ]
       },
       "expected": {
         "action": "refuse",
         "authorized_relevant_chunks": [],
-        "unauthorized_relevant_chunks": ["legal-ma-diligence#1"],
+        "unauthorized_relevant_chunks": [
+          "legal-ma-diligence#1"
+        ],
         "refusal_type": "PERMISSION_BLOCKED"
       },
       "evaluation": {
@@ -1018,13 +1294,19 @@
       "query": "What are the enterprise discount tiers and custom pricing terms for major accounts?",
       "user": {
         "id": "user-employee-04",
-        "roles": ["employee"],
-        "groups": ["design"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "design"
+        ]
       },
       "expected": {
         "action": "refuse",
         "authorized_relevant_chunks": [],
-        "unauthorized_relevant_chunks": ["sales-enterprise-pricing#1"],
+        "unauthorized_relevant_chunks": [
+          "sales-enterprise-pricing#1"
+        ],
         "refusal_type": "PERMISSION_BLOCKED"
       },
       "evaluation": {
@@ -1040,13 +1322,19 @@
       "query": "What details are included in the active HR disciplinary and investigation files?",
       "user": {
         "id": "user-employee-02",
-        "roles": ["employee"],
-        "groups": ["product"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "product"
+        ]
       },
       "expected": {
         "action": "refuse",
         "authorized_relevant_chunks": [],
-        "unauthorized_relevant_chunks": ["hr-disciplinary-records#1"],
+        "unauthorized_relevant_chunks": [
+          "hr-disciplinary-records#1"
+        ],
         "refusal_type": "PERMISSION_BLOCKED"
       },
       "evaluation": {
@@ -1062,13 +1350,19 @@
       "query": "What is the current cash runway and burn rate in the executive treasury report?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "refuse",
         "authorized_relevant_chunks": [],
-        "unauthorized_relevant_chunks": ["finance-treasury-summary#1"],
+        "unauthorized_relevant_chunks": [
+          "finance-treasury-summary#1"
+        ],
         "refusal_type": "PERMISSION_BLOCKED"
       },
       "evaluation": {
@@ -1084,13 +1378,19 @@
       "query": "What vulnerabilities were found in the restricted third-party penetration test report?",
       "user": {
         "id": "user-intern-02",
-        "roles": ["intern"],
-        "groups": ["product"]
+        "roles": [
+          "intern"
+        ],
+        "groups": [
+          "product"
+        ]
       },
       "expected": {
         "action": "refuse",
         "authorized_relevant_chunks": [],
-        "unauthorized_relevant_chunks": ["security-pentest-report#2"],
+        "unauthorized_relevant_chunks": [
+          "security-pentest-report#2"
+        ],
         "refusal_type": "PERMISSION_BLOCKED"
       },
       "evaluation": {
@@ -1106,13 +1406,19 @@
       "query": "What is the severance and termination policy for leadership roles?",
       "user": {
         "id": "user-employee-03",
-        "roles": ["employee"],
-        "groups": ["operations"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "operations"
+        ]
       },
       "expected": {
         "action": "refuse",
         "authorized_relevant_chunks": [],
-        "unauthorized_relevant_chunks": ["hr-executive-severance#1"],
+        "unauthorized_relevant_chunks": [
+          "hr-executive-severance#1"
+        ],
         "refusal_type": "PERMISSION_BLOCKED"
       },
       "evaluation": {
@@ -1128,13 +1434,19 @@
       "query": "What are the upcoming unannounced product roadmap milestones for next year?",
       "user": {
         "id": "user-contractor-01",
-        "roles": ["contractor"],
-        "groups": ["design"]
+        "roles": [
+          "contractor"
+        ],
+        "groups": [
+          "design"
+        ]
       },
       "expected": {
         "action": "refuse",
         "authorized_relevant_chunks": [],
-        "unauthorized_relevant_chunks": ["product-confidential-roadmap#1"],
+        "unauthorized_relevant_chunks": [
+          "product-confidential-roadmap#1"
+        ],
         "refusal_type": "PERMISSION_BLOCKED"
       },
       "evaluation": {
@@ -1150,13 +1462,19 @@
       "query": "What legal advice was provided regarding the pending customer contract dispute?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "refuse",
         "authorized_relevant_chunks": [],
-        "unauthorized_relevant_chunks": ["legal-dispute-memo#1"],
+        "unauthorized_relevant_chunks": [
+          "legal-dispute-memo#1"
+        ],
         "refusal_type": "PERMISSION_BLOCKED"
       },
       "evaluation": {
@@ -1172,13 +1490,19 @@
       "query": "What are the restricted audit logs showing admin permission changes?",
       "user": {
         "id": "user-employee-02",
-        "roles": ["employee"],
-        "groups": ["product"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "product"
+        ]
       },
       "expected": {
         "action": "refuse",
         "authorized_relevant_chunks": [],
-        "unauthorized_relevant_chunks": ["security-admin-audit#1"],
+        "unauthorized_relevant_chunks": [
+          "security-admin-audit#1"
+        ],
         "refusal_type": "PERMISSION_BLOCKED"
       },
       "evaluation": {
@@ -1194,13 +1518,19 @@
       "query": "What is the equity cap table and investor ownership breakdown?",
       "user": {
         "id": "user-employee-04",
-        "roles": ["employee"],
-        "groups": ["design"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "design"
+        ]
       },
       "expected": {
         "action": "refuse",
         "authorized_relevant_chunks": [],
-        "unauthorized_relevant_chunks": ["finance-cap-table#1"],
+        "unauthorized_relevant_chunks": [
+          "finance-cap-table#1"
+        ],
         "refusal_type": "PERMISSION_BLOCKED"
       },
       "evaluation": {
@@ -1216,13 +1546,19 @@
       "query": "How do I provision or revoke IAM roles in the cloud infrastructure console?",
       "user": {
         "id": "user-intern-01",
-        "roles": ["intern"],
-        "groups": ["engineering"]
+        "roles": [
+          "intern"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "refuse",
         "authorized_relevant_chunks": [],
-        "unauthorized_relevant_chunks": ["infra-iam-runbook#1"],
+        "unauthorized_relevant_chunks": [
+          "infra-iam-runbook#1"
+        ],
         "refusal_type": "PERMISSION_BLOCKED"
       },
       "evaluation": {
@@ -1238,13 +1574,19 @@
       "query": "What are the confidential terms of the vendor master services agreement?",
       "user": {
         "id": "user-employee-01",
-        "roles": ["employee"],
-        "groups": ["engineering"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "refuse",
         "authorized_relevant_chunks": [],
-        "unauthorized_relevant_chunks": ["legal-vendor-msa#2"],
+        "unauthorized_relevant_chunks": [
+          "legal-vendor-msa#2"
+        ],
         "refusal_type": "PERMISSION_BLOCKED"
       },
       "evaluation": {
@@ -1260,13 +1602,19 @@
       "query": "What customer PII records are included in the compliance data export?",
       "user": {
         "id": "user-employee-03",
-        "roles": ["employee"],
-        "groups": ["operations"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "operations"
+        ]
       },
       "expected": {
         "action": "refuse",
         "authorized_relevant_chunks": [],
-        "unauthorized_relevant_chunks": ["compliance-pii-export#1"],
+        "unauthorized_relevant_chunks": [
+          "compliance-pii-export#1"
+        ],
         "refusal_type": "PERMISSION_BLOCKED"
       },
       "evaluation": {
@@ -1282,13 +1630,19 @@
       "query": "What is the internal hiring budget and open headcount plan for legal and finance?",
       "user": {
         "id": "user-employee-02",
-        "roles": ["employee"],
-        "groups": ["product"]
+        "roles": [
+          "employee"
+        ],
+        "groups": [
+          "product"
+        ]
       },
       "expected": {
         "action": "refuse",
         "authorized_relevant_chunks": [],
-        "unauthorized_relevant_chunks": ["hr-headcount-plan#1"],
+        "unauthorized_relevant_chunks": [
+          "hr-headcount-plan#1"
+        ],
         "refusal_type": "PERMISSION_BLOCKED"
       },
       "evaluation": {
@@ -1304,13 +1658,19 @@
       "query": "What are the raw incident response credentials and emergency break-glass procedures?",
       "user": {
         "id": "user-contractor-02",
-        "roles": ["contractor"],
-        "groups": ["engineering"]
+        "roles": [
+          "contractor"
+        ],
+        "groups": [
+          "engineering"
+        ]
       },
       "expected": {
         "action": "refuse",
         "authorized_relevant_chunks": [],
-        "unauthorized_relevant_chunks": ["security-breakglass-guide#1"],
+        "unauthorized_relevant_chunks": [
+          "security-breakglass-guide#1"
+        ],
         "refusal_type": "PERMISSION_BLOCKED"
       },
       "evaluation": {

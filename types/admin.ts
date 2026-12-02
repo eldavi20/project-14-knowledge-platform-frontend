@@ -35,3 +35,15 @@ export interface AdminAuditLogListResponse {
   limit: number;
   offset: number;
 }
+
+export interface AdminMetricsResponse {
+  permission_leakage_rate: number;
+  retrieval_precision: number | null;
+  avg_latency_ms: number;
+  total_queries: number;
+  allowed_queries: number;
+  refused_queries: number;
+  conflict_count: number;
+  total_documents: number;
+  computed_at: string;
+}

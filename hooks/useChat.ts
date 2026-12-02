@@ -1,15 +1,21 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { createSessionId, sendChatMessage } from '@/lib/chat';
+import {
+  createSessionId,
+  sendChatMessage,
+  streamChatMessage,
+} from '@/lib/chat';
 import type { ChatMessage } from '@/types/chat';
 
 export interface UseChatOptions {
   initialTopK?: number;
+  stream?: boolean;
 }
 
 export function useChat(options?: UseChatOptions) {
   const initialTopK = options?.initialTopK;
+  const useStream = options?.stream ?? true;
 
   const [sessionId, setSessionId] = useState<string>('');
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -46,23 +52,96 @@ export function useChat(options?: UseChatOptions) {
       setIsLoading(true);
       setError(null);
 
+      const requestPayload = {
+        session_id: activeSessionId,
+        content: trimmed,
+        ...(initialTopK !== undefined ? { top_k: initialTopK } : {}),
+      };
+
       try {
-        const response = await sendChatMessage({
-          session_id: activeSessionId,
-          content: trimmed,
-          ...(initialTopK !== undefined ? { top_k: initialTopK } : {}),
+        if (!useStream) {
+          const response = await sendChatMessage(requestPayload);
+          const assistantMessage: ChatMessage = {
+            id: response.message_id,
+            role: 'assistant',
+            content: response.content,
+            citations: response.citations,
+            warnings: response.warnings ?? [],
+            createdAt: response.created_at,
+          };
+          setMessages((prev) => [...prev, assistantMessage]);
+          return;
+        }
+
+        const draftId = createSessionId();
+        const draftCreatedAt = new Date().toISOString();
+
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: draftId,
+            role: 'assistant',
+            content: '',
+            citations: [],
+            warnings: [],
+            createdAt: draftCreatedAt,
+          },
+        ]);
+
+        await streamChatMessage(requestPayload, (event) => {
+          if (event.type === 'start') {
+            setMessages((prev) =>
+              prev.map((msg) =>
+                msg.id === draftId
+                  ? {
+                      ...msg,
+                      id: event.message_id ?? msg.id,
+                      warnings: [],
+                    }
+                  : msg
+              )
+            );
+          } else if (event.type === 'token') {
+            setMessages((prev) =>
+              prev.map((msg) =>
+                msg.id === draftId || (event.type === 'token' && msg.id === draftId)
+                  ? { ...msg, content: msg.content + event.delta }
+                  : msg
+              )
+            );
+          } else if (event.type === 'citations') {
+            setMessages((prev) =>
+              prev.map((msg) =>
+                msg.id === draftId ? { ...msg, citations: event.citations } : msg
+              )
+            );
+          } else if (event.type === 'warnings') {
+            setMessages((prev) =>
+              prev.map((msg) =>
+                msg.id === draftId ? { ...msg, warnings: event.warnings } : msg
+              )
+            );
+          } else if (event.type === 'done') {
+            setMessages((prev) =>
+              prev.map((msg) =>
+                msg.id === draftId
+                  ? {
+                      ...msg,
+                      id: event.message_id ?? msg.id,
+                      createdAt: event.created_at ?? msg.createdAt,
+                    }
+                  : msg
+              )
+            );
+          } else if (event.type === 'error') {
+            setError(event.message);
+            setMessages((prev) =>
+              prev.map((msg) =>
+                msg.id === draftId ? { ...msg, error: event.message } : msg
+              )
+            );
+          }
         });
-
-        const assistantMessage: ChatMessage = {
-          id: response.message_id,
-          role: 'assistant',
-          content: response.content,
-          citations: response.citations,
-          warnings: response.warnings ?? [],
-          createdAt: response.created_at,
-        };
-
-        setMessages((prev) => [...prev, assistantMessage]);
       } catch (err) {
         const errorMessage =
           err instanceof Error ? err.message : 'Unable to send chat message.';
@@ -83,7 +162,7 @@ export function useChat(options?: UseChatOptions) {
         setIsLoading(false);
       }
     },
-    [sessionId, initialTopK]
+    [sessionId, initialTopK, useStream]
   );
 
   const resetSession = useCallback(() => {

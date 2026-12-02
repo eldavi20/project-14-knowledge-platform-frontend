@@ -7,6 +7,22 @@ export interface ChunkCitation {
   metadata?: Record<string, unknown>;
 }
 
+export type ChatWarningType =
+  | 'stale_source'
+  | 'aging_source'
+  | 'index_stale'
+  | 'source_changed_after_sync'
+  | 'invalid_metadata';
+
+export interface ChatWarning {
+  type: ChatWarningType;
+  message: string;
+  document_id?: string | null;
+  tier?: string | null;
+  age_days?: number | null;
+  sync_age_days?: number | null;
+}
+
 export interface ChatMessageCreateRequest {
   session_id: string;
   content: string;
@@ -19,6 +35,7 @@ export interface ChatMessageResponse {
   role: 'assistant' | 'user';
   content: string;
   citations: ChunkCitation[];
+  warnings?: ChatWarning[];
   created_at: string;
 }
 
@@ -27,6 +44,7 @@ export interface ChatMessage {
   role: 'user' | 'assistant';
   content: string;
   citations?: ChunkCitation[];
+  warnings?: ChatWarning[];
   createdAt: string;
   error?: string;
 }

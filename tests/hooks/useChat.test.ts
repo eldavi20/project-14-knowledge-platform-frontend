@@ -2,11 +2,21 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useChat } from '@/hooks/useChat';
 import { apiClient } from '@/lib/api';
+import { streamChatMessage } from '@/lib/chat';
 import type { ChatMessageResponse } from '@/types/chat';
 
 vi.mock('@/lib/api', () => ({
   apiClient: vi.fn(),
 }));
+
+vi.mock('@/lib/chat', async () => {
+  const actual =
+    await vi.importActual<typeof import('@/lib/chat')>('@/lib/chat');
+  return {
+    ...actual,
+    streamChatMessage: vi.fn(),
+  };
+});
 
 const sampleResponse: ChatMessageResponse = {
   message_id: '22222222-3333-4444-5555-666666666666',
@@ -23,6 +33,7 @@ const sampleResponse: ChatMessageResponse = {
       metadata: {},
     },
   ],
+  warnings: [],
   created_at: '2026-11-17T18:00:00Z',
 };
 
@@ -52,7 +63,7 @@ describe('useChat', () => {
         })
     );
 
-    const { result } = renderHook(() => useChat({ initialTopK: 4 }));
+    const { result } = renderHook(() => useChat({ initialTopK: 4, stream: false }));
     await waitFor(() => {
       expect(result.current.sessionId).toBeTruthy();
     });
@@ -94,12 +105,83 @@ describe('useChat', () => {
       role: 'assistant',
       content: sampleResponse.content,
       citations: sampleResponse.citations,
+      warnings: [],
       createdAt: sampleResponse.created_at,
     });
   });
 
+  it('populates warnings from non-streaming chat response', async () => {
+    (apiClient as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
+      ...sampleResponse,
+      warnings: [
+        {
+          type: 'stale_source',
+          message: 'Source is older than the freshness threshold.',
+          document_id: 'cccccccc-4444-5555-6666-dddddddddddd',
+          tier: 'stale',
+          age_days: 540,
+        },
+      ],
+    });
+
+    const { result } = renderHook(() => useChat({ stream: false }));
+
+    await act(async () => {
+      await result.current.sendMessage('Check vacation policy');
+    });
+
+    expect(result.current.messages).toHaveLength(2);
+    expect(result.current.messages[1].warnings).toEqual([
+      {
+        type: 'stale_source',
+        message: 'Source is older than the freshness threshold.',
+        document_id: 'cccccccc-4444-5555-6666-dddddddddddd',
+        tier: 'stale',
+        age_days: 540,
+      },
+    ]);
+  });
+
+  it('updates warnings from SSE warnings event during streaming', async () => {
+    vi.mocked(streamChatMessage).mockImplementationOnce(
+      async (_payload, onEvent) => {
+        onEvent({ type: 'start', message_id: 'stream-msg-1' });
+        onEvent({ type: 'token', delta: 'Streamed response.' });
+        onEvent({
+          type: 'warnings',
+          warnings: [
+            {
+              type: 'source_changed_after_sync',
+              message: 'Document changed after last index sync.',
+              document_id: 'cccccccc-4444-5555-6666-dddddddddddd',
+              sync_age_days: 7,
+            },
+          ],
+        });
+        onEvent({ type: 'done', message_id: 'stream-msg-1' });
+      }
+    );
+
+    const { result } = renderHook(() => useChat({ stream: true }));
+
+    await act(async () => {
+      await result.current.sendMessage('Streamed question');
+    });
+
+    expect(result.current.messages).toHaveLength(2);
+    expect(result.current.messages[1].content).toBe('Streamed response.');
+    expect(result.current.messages[1].warnings).toEqual([
+      {
+        type: 'source_changed_after_sync',
+        message: 'Document changed after last index sync.',
+        document_id: 'cccccccc-4444-5555-6666-dddddddddddd',
+        sync_age_days: 7,
+      },
+    ]);
+  });
+
   it('ignores empty and whitespace-only messages without calling apiClient', async () => {
-    const { result } = renderHook(() => useChat());
+    const { result } = renderHook(() => useChat({ stream: false }));
 
     await act(async () => {
       await result.current.sendMessage('');
@@ -117,7 +199,7 @@ describe('useChat', () => {
       .mockRejectedValueOnce(new Error('User profile not found or inactive.'))
       .mockRejectedValueOnce(new Error('Retrieval service temporarily unavailable.'));
 
-    const { result } = renderHook(() => useChat());
+    const { result } = renderHook(() => useChat({ stream: false }));
 
     await act(async () => {
       await result.current.sendMessage('Restricted query');
@@ -148,7 +230,7 @@ describe('useChat', () => {
       new Error('Access denied')
     );
 
-    const { result } = renderHook(() => useChat());
+    const { result } = renderHook(() => useChat({ stream: false }));
     await waitFor(() => {
       expect(result.current.sessionId).toBeTruthy();
     });

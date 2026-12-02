@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { CitationLink } from '@/components/chat/CitationLink';
 import { ChunkCard } from '@/components/chat/ChunkCard';
+import { ConflictNotice } from '@/components/chat/ConflictNotice';
 import { cn } from '@/lib/utils';
 import type { ChatMessage } from '@/types/chat';
 
@@ -113,6 +114,10 @@ export function MessageList({
               Array.isArray(message.citations) &&
               message.citations.length === 0 &&
               !message.error;
+            const hasConflicts =
+              !isUser &&
+              Array.isArray(message.conflicts) &&
+              message.conflicts.length > 0;
 
             return (
               <article
@@ -174,6 +179,18 @@ export function MessageList({
                       </div>
                     )}
                   </div>
+
+                  {hasConflicts && (
+                    <section
+                      data-testid="message-conflicts"
+                      aria-label="Conflicting sources"
+                      className="flex w-full flex-col gap-2 pt-1"
+                    >
+                      {message.conflicts!.map((conflict, idx) => (
+                        <ConflictNotice key={idx} conflict={conflict} />
+                      ))}
+                    </section>
+                  )}
 
                   {hasCitations && (
                     <section

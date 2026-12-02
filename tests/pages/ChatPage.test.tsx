@@ -4,8 +4,19 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ChatPage from '@/app/chat/page';
 import type { CurrentUserProfile } from '@/components/auth/UserSwitcher';
 import { apiClient } from '@/lib/api';
+import * as chatLib from '@/lib/chat';
 import { createClient } from '@/utils/supabase/client';
-import type { ChatMessageResponse } from '@/types/chat';
+
+vi.mock('@/lib/supabase', () => ({
+  createClient: vi.fn(() => ({
+    auth: {
+      getSession: vi.fn().mockResolvedValue({
+        data: { session: null },
+        error: null,
+      }),
+    },
+  })),
+}));
 
 vi.mock('@/lib/api', () => ({
   apiClient: vi.fn(),
@@ -70,6 +81,8 @@ describe('ChatPage integration', () => {
         throw new Error(`Unexpected endpoint: ${endpoint}`);
       }
     );
+
+    vi.spyOn(chatLib, 'streamChatMessage').mockResolvedValue(undefined);
   });
 
   it('renders UserSwitcher, empty MessageList, and ChatInput', async () => {
@@ -88,36 +101,36 @@ describe('ChatPage integration', () => {
     });
   });
 
-  it('submits a query to POST /chat/ and renders assistant reply and retrieved ChunkCards', async () => {
-    let capturedBody: { session_id: string; content: string } | null = null;
+  it('submits a query via streamChatMessage and renders assistant reply and retrieved ChunkCards', async () => {
+    let capturedPayload: { session_id: string; content: string } | null = null;
 
-    (apiClient as ReturnType<typeof vi.fn>).mockImplementation(
-      async (endpoint: string, options?: RequestInit) => {
-        if (endpoint === '/api/auth/me') {
-          return aliceProfile;
-        }
-        if (endpoint === '/chat/') {
-          capturedBody = JSON.parse(String(options?.body));
-          const response: ChatMessageResponse = {
-            message_id: 'msg-assistant-1',
-            session_id: capturedBody!.session_id,
-            role: 'assistant',
-            content: 'Retrieved engineering handbook sections.',
-            citations: [
-              {
-                chunk_id: '11111111-1111-1111-1111-111111111111',
-                document_id: '22222222-2222-2222-2222-222222222222',
-                document_title: 'Engineering Handbook',
-                content: 'Code review rules and release procedures.',
-                score: 0.96,
-                metadata: {},
-              },
-            ],
-            created_at: '2026-11-19T18:00:00Z',
-          };
-          return response;
-        }
-        throw new Error(`Unexpected endpoint: ${endpoint}`);
+    vi.mocked(chatLib.streamChatMessage).mockImplementationOnce(
+      async (payload, onEvent) => {
+        capturedPayload = payload;
+        onEvent({ type: 'start', message_id: 'msg-assistant-1' });
+        onEvent({
+          type: 'token',
+          delta: 'Retrieved engineering handbook sections.',
+        });
+        onEvent({
+          type: 'citations',
+          citations: [
+            {
+              chunk_id: '11111111-1111-1111-1111-111111111111',
+              document_id: '22222222-2222-2222-2222-222222222222',
+              document_title: 'Engineering Handbook',
+              content: 'Code review rules and release procedures.',
+              score: 0.96,
+              metadata: {},
+            },
+          ],
+        });
+        onEvent({ type: 'warnings', warnings: [] });
+        onEvent({
+          type: 'done',
+          message_id: 'msg-assistant-1',
+          created_at: '2026-11-19T18:00:00Z',
+        });
       }
     );
 
@@ -138,9 +151,9 @@ describe('ChatPage integration', () => {
       expect(screen.getByTestId('chunk-card')).toBeInTheDocument();
     });
 
-    expect(capturedBody).not.toBeNull();
-    expect(capturedBody!.content).toBe('What are the release procedures?');
-    expect(capturedBody!.session_id).toBeTruthy();
+    expect(capturedPayload).not.toBeNull();
+    expect(capturedPayload!.content).toBe('What are the release procedures?');
+    expect(capturedPayload!.session_id).toBeTruthy();
 
     expect(
       screen.getByText('What are the release procedures?')
@@ -159,30 +172,30 @@ describe('ChatPage integration', () => {
     const sentSessionIds: string[] = [];
 
     (apiClient as ReturnType<typeof vi.fn>).mockImplementation(
-      async (endpoint: string, options?: RequestInit) => {
+      async (endpoint: string) => {
         if (endpoint === '/api/auth/me') {
           return activeProfile;
         }
-        if (endpoint === '/chat/') {
-          const body = JSON.parse(String(options?.body)) as {
-            session_id: string;
-            content: string;
-          };
-          sentSessionIds.push(body.session_id);
-          const response: ChatMessageResponse = {
-            message_id: `msg-${sentSessionIds.length}`,
-            session_id: body.session_id,
-            role: 'assistant',
-            content:
-              activeProfile.email === aliceProfile.email
-                ? 'Alice results'
-                : 'Intern results',
-            citations: [],
-            created_at: '2026-11-19T18:05:00Z',
-          };
-          return response;
-        }
         throw new Error(`Unexpected endpoint: ${endpoint}`);
+      }
+    );
+
+    vi.mocked(chatLib.streamChatMessage).mockImplementation(
+      async (payload, onEvent) => {
+        sentSessionIds.push(payload.session_id);
+        const reply =
+          activeProfile.email === aliceProfile.email
+            ? 'Alice results'
+            : 'Intern results';
+        onEvent({ type: 'start', message_id: `msg-${sentSessionIds.length}` });
+        onEvent({ type: 'token', delta: reply });
+        onEvent({ type: 'citations', citations: [] });
+        onEvent({ type: 'warnings', warnings: [] });
+        onEvent({
+          type: 'done',
+          message_id: `msg-${sentSessionIds.length}`,
+          created_at: '2026-11-19T18:05:00Z',
+        });
       }
     );
 
@@ -197,7 +210,6 @@ describe('ChatPage integration', () => {
     const initialSessionBadge =
       screen.getByTestId('chat-session-id').getAttribute('title');
 
-    // First query as Alice
     fireEvent.change(screen.getByTestId('chat-input'), {
       target: { value: 'What is the salary policy?' },
     });
@@ -207,7 +219,6 @@ describe('ChatPage integration', () => {
       expect(screen.getByText('Alice results')).toBeInTheDocument();
     });
 
-    // Switch user to Intern via UserSwitcher
     activeProfile = internProfile;
     fireEvent.change(screen.getByTestId('user-switcher-email'), {
       target: { value: 'intern@company.com' },
@@ -228,7 +239,6 @@ describe('ChatPage integration', () => {
       screen.getByTestId('chat-session-id').getAttribute('title');
     expect(switchedSessionBadge).not.toBe(initialSessionBadge);
 
-    // Second query as Intern uses rotated session_id
     fireEvent.change(screen.getByTestId('chat-input'), {
       target: { value: 'What is the salary policy?' },
     });
@@ -241,7 +251,6 @@ describe('ChatPage integration', () => {
     expect(sentSessionIds).toHaveLength(2);
     expect(sentSessionIds[0]).not.toBe(sentSessionIds[1]);
 
-    // Clicking "New Session" clears messages and rotates session_id again
     fireEvent.click(screen.getByTestId('new-session-button'));
     expect(screen.getByTestId('message-empty-state')).toBeInTheDocument();
     expect(
@@ -250,16 +259,8 @@ describe('ChatPage integration', () => {
   });
 
   it('surfaces backend 403 / 503 errors cleanly in the UI without crashing', async () => {
-    (apiClient as ReturnType<typeof vi.fn>).mockImplementation(
-      async (endpoint: string) => {
-        if (endpoint === '/api/auth/me') {
-          return aliceProfile;
-        }
-        if (endpoint === '/chat/') {
-          throw new Error('Retrieval service temporarily unavailable.');
-        }
-        throw new Error(`Unexpected endpoint: ${endpoint}`);
-      }
+    vi.mocked(chatLib.streamChatMessage).mockRejectedValueOnce(
+      new Error('Retrieval service temporarily unavailable.')
     );
 
     render(<ChatPage />);
@@ -284,7 +285,6 @@ describe('ChatPage integration', () => {
       );
     });
 
-    // Dismissing the top-level error banner hides it cleanly
     fireEvent.click(screen.getByTestId('chat-page-error-dismiss'));
     expect(screen.queryByTestId('chat-page-error')).not.toBeInTheDocument();
   });

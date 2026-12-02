@@ -5,13 +5,23 @@ import { apiClient } from '@/lib/api';
 import { streamChatMessage } from '@/lib/chat';
 import type { ChatMessageResponse } from '@/types/chat';
 
+vi.mock('@/lib/supabase', () => ({
+  createClient: vi.fn(() => ({
+    auth: {
+      getSession: vi.fn().mockResolvedValue({
+        data: { session: null },
+        error: null,
+      }),
+    },
+  })),
+}));
+
 vi.mock('@/lib/api', () => ({
   apiClient: vi.fn(),
 }));
 
-vi.mock('@/lib/chat', async () => {
-  const actual =
-    await vi.importActual<typeof import('@/lib/chat')>('@/lib/chat');
+vi.mock('@/lib/chat', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/chat')>();
   return {
     ...actual,
     streamChatMessage: vi.fn(),
@@ -56,7 +66,7 @@ describe('useChat', () => {
 
   it('appends optimistic user message, posts to /chat/, and appends assistant response with citations', async () => {
     let resolveRequest: (value: ChatMessageResponse) => void;
-    (apiClient as ReturnType<typeof vi.fn>).mockImplementationOnce(
+    vi.mocked(apiClient).mockImplementationOnce(
       () =>
         new Promise<ChatMessageResponse>((resolve) => {
           resolveRequest = resolve;
@@ -74,7 +84,6 @@ describe('useChat', () => {
       pendingSend = result.current.sendMessage('  What is the vacation policy?  ');
     });
 
-    // Optimistic user message and loading state immediately visible
     expect(result.current.isLoading).toBe(true);
     expect(result.current.messages).toHaveLength(1);
     expect(result.current.messages[0]).toMatchObject({
@@ -111,7 +120,7 @@ describe('useChat', () => {
   });
 
   it('populates warnings from non-streaming chat response', async () => {
-    (apiClient as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
+    vi.mocked(apiClient).mockResolvedValueOnce({
       ...sampleResponse,
       warnings: [
         {
@@ -130,7 +139,10 @@ describe('useChat', () => {
       await result.current.sendMessage('Check vacation policy');
     });
 
-    expect(result.current.messages).toHaveLength(2);
+    await waitFor(() => {
+      expect(result.current.messages).toHaveLength(2);
+    });
+
     expect(result.current.messages[1].warnings).toEqual([
       {
         type: 'stale_source',
@@ -146,7 +158,9 @@ describe('useChat', () => {
     vi.mocked(streamChatMessage).mockImplementationOnce(
       async (_payload, onEvent) => {
         onEvent({ type: 'start', message_id: 'stream-msg-1' });
+        await Promise.resolve();
         onEvent({ type: 'token', delta: 'Streamed response.' });
+        await Promise.resolve();
         onEvent({
           type: 'warnings',
           warnings: [
@@ -158,6 +172,7 @@ describe('useChat', () => {
             },
           ],
         });
+        await Promise.resolve();
         onEvent({ type: 'done', message_id: 'stream-msg-1' });
       }
     );
@@ -168,16 +183,18 @@ describe('useChat', () => {
       await result.current.sendMessage('Streamed question');
     });
 
-    expect(result.current.messages).toHaveLength(2);
-    expect(result.current.messages[1].content).toBe('Streamed response.');
-    expect(result.current.messages[1].warnings).toEqual([
-      {
-        type: 'source_changed_after_sync',
-        message: 'Document changed after last index sync.',
-        document_id: 'cccccccc-4444-5555-6666-dddddddddddd',
-        sync_age_days: 7,
-      },
-    ]);
+    await waitFor(() => {
+      expect(result.current.messages).toHaveLength(2);
+      expect(result.current.messages[1].content).toBe('Streamed response.');
+      expect(result.current.messages[1].warnings).toEqual([
+        {
+          type: 'source_changed_after_sync',
+          message: 'Document changed after last index sync.',
+          document_id: 'cccccccc-4444-5555-6666-dddddddddddd',
+          sync_age_days: 7,
+        },
+      ]);
+    });
   });
 
   it('ignores empty and whitespace-only messages without calling apiClient', async () => {
@@ -195,7 +212,7 @@ describe('useChat', () => {
   });
 
   it('captures API errors (403 / 503) in error state and appends an inline error message', async () => {
-    (apiClient as ReturnType<typeof vi.fn>)
+    vi.mocked(apiClient)
       .mockRejectedValueOnce(new Error('User profile not found or inactive.'))
       .mockRejectedValueOnce(new Error('Retrieval service temporarily unavailable.'));
 
@@ -226,9 +243,7 @@ describe('useChat', () => {
   });
 
   it('resets messages, clears error, and rotates sessionId on resetSession', async () => {
-    (apiClient as ReturnType<typeof vi.fn>).mockRejectedValueOnce(
-      new Error('Access denied')
-    );
+    vi.mocked(apiClient).mockRejectedValueOnce(new Error('Access denied'));
 
     const { result } = renderHook(() => useChat({ stream: false }));
     await waitFor(() => {

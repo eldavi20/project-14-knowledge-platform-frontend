@@ -73,13 +73,13 @@ export function useChat(options?: UseChatOptions) {
           return;
         }
 
-        const draftId = createSessionId();
+        let targetMessageId = createSessionId();
         const draftCreatedAt = new Date().toISOString();
 
         setMessages((prev) => [
           ...prev,
           {
-            id: draftId,
+            id: targetMessageId,
             role: 'assistant',
             content: '',
             citations: [],
@@ -90,12 +90,16 @@ export function useChat(options?: UseChatOptions) {
 
         await streamChatMessage(requestPayload, (event) => {
           if (event.type === 'start') {
+            const previousId = targetMessageId;
+            if (event.message_id) {
+              targetMessageId = event.message_id;
+            }
             setMessages((prev) =>
               prev.map((msg) =>
-                msg.id === draftId
+                msg.id === previousId
                   ? {
                       ...msg,
-                      id: event.message_id ?? msg.id,
+                      id: targetMessageId,
                       warnings: [],
                     }
                   : msg
@@ -104,7 +108,7 @@ export function useChat(options?: UseChatOptions) {
           } else if (event.type === 'token') {
             setMessages((prev) =>
               prev.map((msg) =>
-                msg.id === draftId || (event.type === 'token' && msg.id === draftId)
+                msg.id === targetMessageId
                   ? { ...msg, content: msg.content + event.delta }
                   : msg
               )
@@ -112,19 +116,23 @@ export function useChat(options?: UseChatOptions) {
           } else if (event.type === 'citations') {
             setMessages((prev) =>
               prev.map((msg) =>
-                msg.id === draftId ? { ...msg, citations: event.citations } : msg
+                msg.id === targetMessageId
+                  ? { ...msg, citations: event.citations }
+                  : msg
               )
             );
           } else if (event.type === 'warnings') {
             setMessages((prev) =>
               prev.map((msg) =>
-                msg.id === draftId ? { ...msg, warnings: event.warnings } : msg
+                msg.id === targetMessageId
+                  ? { ...msg, warnings: event.warnings }
+                  : msg
               )
             );
           } else if (event.type === 'done') {
             setMessages((prev) =>
               prev.map((msg) =>
-                msg.id === draftId
+                msg.id === targetMessageId
                   ? {
                       ...msg,
                       id: event.message_id ?? msg.id,
@@ -137,7 +145,9 @@ export function useChat(options?: UseChatOptions) {
             setError(event.message);
             setMessages((prev) =>
               prev.map((msg) =>
-                msg.id === draftId ? { ...msg, error: event.message } : msg
+                msg.id === targetMessageId
+                  ? { ...msg, error: event.message }
+                  : msg
               )
             );
           }

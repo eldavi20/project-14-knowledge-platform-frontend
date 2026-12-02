@@ -1,10 +1,29 @@
 import { expect, test } from '@playwright/test';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+const TEST_EMAIL = process.env.E2E_USER_EMAIL || 'test@example.com';
+const TEST_PASSWORD = process.env.E2E_USER_PASSWORD || 'Password123!';
 
 test('displays freshness warning and badge when chat response includes warnings', async ({
   page,
 }) => {
+  await page.route(`${API_BASE}/api/auth/me`, async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        id: '00000000-0000-0000-0000-000000000001',
+        user_id: 1,
+        email: TEST_EMAIL,
+        username: 'e2euser',
+        full_name: 'E2E Test User',
+        department: 'engineering',
+        access_level: 'standard',
+        is_active: true,
+      }),
+    });
+  });
+
   await page.route(`${API_BASE}/chat/stream`, async (route) => {
     const sseBody = [
       'event: start\n',
@@ -48,7 +67,14 @@ test('displays freshness warning and badge when chat response includes warnings'
     });
   });
 
-  await page.goto('/');
+  await page.goto('/chat');
+  await expect(page).toHaveURL(/\/login\?next=%2Fchat/);
+
+  await page.getByLabel('Email').fill(TEST_EMAIL);
+  await page.getByLabel('Password').fill(TEST_PASSWORD);
+  await page.getByRole('button', { name: 'Sign in' }).click();
+
+  await expect(page).toHaveURL(/\/chat/, { timeout: 15000 });
 
   const input = page.getByTestId('chat-input');
   await input.fill('What is the remote work policy?');

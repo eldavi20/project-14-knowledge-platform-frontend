@@ -2,7 +2,7 @@
 
 **Project:** SER 401 — Project 14: Permission-Aware Knowledge Agent
 
-**Date:** November 20, 2026 (Last Modified)
+**Date:** December 2, 2026 (Last Modified)
 
 **Purpose:** Complete repository structure for the project, accurately reflecting the two-database architecture.
 
@@ -47,6 +47,9 @@ project-14-knowledge-platform-frontend/
 │   │   ├── form.tsx
 │   │   ├── input.tsx
 │   │   └── label.tsx
+├── data/
+│   ├── evaluation/
+│   │   └── golden_dataset.json
 ├── docs/
 │   ├── architecture/
 │   │   ├── DATABASE_MIGRATIONS.md

@@ -1,0 +1,1696 @@
+{
+  "documents": [
+    {
+      "id": "11111111-1111-4111-8111-000000000001",
+      "slug": "hr-vacation-policy",
+      "source": "local",
+      "source_id": "doc-hr-vacation-policy",
+      "title": "HR Vacation Policy",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "hr_policy",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "hr-vacation-policy#1",
+          "chunk_index": 1,
+          "content": "Employees request vacation time in the HR portal with manager approval.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        },
+        {
+          "chunk_id": "hr-vacation-policy#2",
+          "chunk_index": 2,
+          "content": "Full-time employees accrue paid vacation days annually according to tenure tier.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        },
+        {
+          "chunk_id": "hr-vacation-policy#3",
+          "chunk_index": 3,
+          "content": "PTO requests exceeding five consecutive days require advance notice per policy.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000002",
+      "slug": "hr-sick-leave-policy",
+      "source": "local",
+      "source_id": "doc-hr-sick-leave-policy",
+      "title": "HR Sick Leave Policy",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "hr_policy",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "hr-sick-leave-policy#1",
+          "chunk_index": 1,
+          "content": "Report sick leave or unexpected health absences to your manager and log in HR.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        },
+        {
+          "chunk_id": "hr-sick-leave-policy#2",
+          "chunk_index": 2,
+          "content": "Sick leave carryover rules into the next calendar year follow company policy limits.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000003",
+      "slug": "workplace-remote-policy",
+      "source": "local",
+      "source_id": "doc-workplace-remote-policy",
+      "title": "Workplace Remote Policy",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "hr_policy",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "workplace-remote-policy#1",
+          "chunk_index": 1,
+          "content": "Standard remote work days per week are defined by team schedule and role.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        },
+        {
+          "chunk_id": "workplace-remote-policy#2",
+          "chunk_index": 2,
+          "content": "Core collaboration hours apply to remote staff to support cross-team coordination.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000004",
+      "slug": "workplace-stipend-guide",
+      "source": "local",
+      "source_id": "doc-workplace-stipend-guide",
+      "title": "Workplace Stipend Guide",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "hr_policy",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "workplace-stipend-guide#1",
+          "chunk_index": 1,
+          "content": "Submit a home-office equipment stipend request with itemized receipts in the expense tool.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000005",
+      "slug": "finance-expense-policy",
+      "source": "local",
+      "source_id": "doc-finance-expense-policy",
+      "title": "Finance Expense Policy",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "financial_report",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "finance-expense-policy#2",
+          "chunk_index": 2,
+          "content": "Maximum reimbursable meal amounts on company travel follow per-diem guidelines.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        },
+        {
+          "chunk_id": "finance-expense-policy#3",
+          "chunk_index": 3,
+          "content": "Itemized receipts are required for reimbursement claims above the policy threshold.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        },
+        {
+          "chunk_id": "finance-expense-policy#4",
+          "chunk_index": 4,
+          "content": "Expense reports must be submitted within the required window after trip completion.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000006",
+      "slug": "hr-benefits-enrollment",
+      "source": "local",
+      "source_id": "doc-hr-benefits-enrollment",
+      "title": "HR Benefits Enrollment",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "hr_policy",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "hr-benefits-enrollment#1",
+          "chunk_index": 1,
+          "content": "New hires enroll in health and dental benefits during their initial onboarding window.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        },
+        {
+          "chunk_id": "hr-benefits-enrollment#3",
+          "chunk_index": 3,
+          "content": "Annual open enrollment for benefits occurs during the designated fall period.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000007",
+      "slug": "hr-retirement-benefits",
+      "source": "local",
+      "source_id": "doc-hr-retirement-benefits",
+      "title": "HR Retirement Benefits",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "hr_policy",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "hr-retirement-benefits#1",
+          "chunk_index": 1,
+          "content": "The company 401(k) matching contribution formula applies to eligible employee deferrals.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000008",
+      "slug": "it-hardware-requests",
+      "source": "local",
+      "source_id": "doc-it-hardware-requests",
+      "title": "IT Hardware Requests",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "it-hardware-requests#1",
+          "chunk_index": 1,
+          "content": "Request a laptop or developer workstation through the IT service desk catalog.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000009",
+      "slug": "security-mfa-setup",
+      "source": "local",
+      "source_id": "doc-security-mfa-setup",
+      "title": "Security MFA Setup",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "security-mfa-setup#1",
+          "chunk_index": 1,
+          "content": "Configure multi-factor authentication in your identity provider settings using an authenticator app or passkey.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000010",
+      "slug": "security-password-policy",
+      "source": "local",
+      "source_id": "doc-security-password-policy",
+      "title": "Security Password Policy",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "security-password-policy#1",
+          "chunk_index": 1,
+          "content": "Standard user accounts must follow minimum password length and rotation rules.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000011",
+      "slug": "it-vpn-guide",
+      "source": "local",
+      "source_id": "doc-it-vpn-guide",
+      "title": "IT VPN Guide",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "it-vpn-guide#1",
+          "chunk_index": 1,
+          "content": "Connect to the corporate VPN from a home network using the approved VPN client and SSO.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000012",
+      "slug": "security-incident-response",
+      "source": "local",
+      "source_id": "doc-security-incident-response",
+      "title": "Security Incident Response",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "security-incident-response#1",
+          "chunk_index": 1,
+          "content": "Immediately report suspected phishing or a lost device to Security and IT.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000013",
+      "slug": "it-access-requests",
+      "source": "local",
+      "source_id": "doc-it-access-requests",
+      "title": "IT Access Requests",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "it-access-requests#2",
+          "chunk_index": 2,
+          "content": "Request access to internal SaaS tools or repositories with owner and manager approval.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000014",
+      "slug": "eng-pr-workflow",
+      "source": "local",
+      "source_id": "doc-eng-pr-workflow",
+      "title": "Engineering Pull Request Workflow",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "eng-pr-workflow#1",
+          "chunk_index": 1,
+          "content": "Pull requests require passing CI checks and peer review approval before merging to main.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000015",
+      "slug": "eng-git-standards",
+      "source": "local",
+      "source_id": "doc-eng-git-standards",
+      "title": "Engineering Git Standards",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "eng-git-standards#1",
+          "chunk_index": 1,
+          "content": "Feature branches and commits follow team naming and message conventions.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000016",
+      "slug": "eng-local-testing",
+      "source": "local",
+      "source_id": "doc-eng-local-testing",
+      "title": "Engineering Local Testing",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "eng-local-testing#2",
+          "chunk_index": 2,
+          "content": "Run unit and integration tests locally before opening a pull request.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000017",
+      "slug": "eng-release-cadence",
+      "source": "local",
+      "source_id": "doc-eng-release-cadence",
+      "title": "Engineering Release Cadence",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "eng-release-cadence#1",
+          "chunk_index": 1,
+          "content": "Production deployments follow the scheduled release cadence and change window checks.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000018",
+      "slug": "eng-incident-playbook",
+      "source": "local",
+      "source_id": "doc-eng-incident-playbook",
+      "title": "Engineering Incident Playbook",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "eng-incident-playbook#1",
+          "chunk_index": 1,
+          "content": "Declare a production incident in the incident channel and assign an incident commander.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        },
+        {
+          "chunk_id": "eng-incident-playbook#4",
+          "chunk_index": 4,
+          "content": "A blameless postmortem is required after qualifying outages or service degradations.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000019",
+      "slug": "eng-staging-guide",
+      "source": "local",
+      "source_id": "doc-eng-staging-guide",
+      "title": "Engineering Staging Guide",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "eng-staging-guide#1",
+          "chunk_index": 1,
+          "content": "Staging environments are provisioned and reset via automated pipelines for testing.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000020",
+      "slug": "product-rfc-template",
+      "source": "local",
+      "source_id": "doc-product-rfc-template",
+      "title": "Product RFC Template",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "product-rfc-template#1",
+          "chunk_index": 1,
+          "content": "Product and design RFCs include context, goals, non-goals, proposed design, and rollout plan.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000021",
+      "slug": "agile-ceremonies",
+      "source": "local",
+      "source_id": "doc-agile-ceremonies",
+      "title": "Agile Ceremonies",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "agile-ceremonies#1",
+          "chunk_index": 1,
+          "content": "Sprint planning, standups, and retrospectives follow regular sprint cadence schedules.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000022",
+      "slug": "support-triage-guide",
+      "source": "local",
+      "source_id": "doc-support-triage-guide",
+      "title": "Support Triage Guide",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "hr_policy",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "support-triage-guide#1",
+          "chunk_index": 1,
+          "content": "Customer support escalations are triaged by severity level and customer impact.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000023",
+      "slug": "support-sla-policy",
+      "source": "local",
+      "source_id": "doc-support-sla-policy",
+      "title": "Support SLA Policy",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "hr_policy",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "support-sla-policy#1",
+          "chunk_index": 1,
+          "content": "High-priority support tickets have a defined target first-response SLA.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000024",
+      "slug": "workplace-room-booking",
+      "source": "local",
+      "source_id": "doc-workplace-room-booking",
+      "title": "Workplace Room Booking",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "hr_policy",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "workplace-room-booking#1",
+          "chunk_index": 1,
+          "content": "Book conference rooms and team off-site spaces through the calendar and workplace booking system.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000025",
+      "slug": "workplace-visitor-policy",
+      "source": "local",
+      "source_id": "doc-workplace-visitor-policy",
+      "title": "Workplace Visitor Policy",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "hr_policy",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "workplace-visitor-policy#1",
+          "chunk_index": 1,
+          "content": "Office visitors must be pre-registered, sign in at reception, and wear a visitor badge.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000026",
+      "slug": "hr-holiday-calendar",
+      "source": "local",
+      "source_id": "doc-hr-holiday-calendar",
+      "title": "HR Holiday Calendar",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "hr_policy",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "hr-holiday-calendar#2",
+          "chunk_index": 2,
+          "content": "Weekend holidays are observed on the designated Friday or Monday per the holiday calendar.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000027",
+      "slug": "hr-learning-stipend",
+      "source": "local",
+      "source_id": "doc-hr-learning-stipend",
+      "title": "HR Learning Stipend",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "hr_policy",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "hr-learning-stipend#1",
+          "chunk_index": 1,
+          "content": "Each employee receives an annual learning and conference budget for approved training.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000028",
+      "slug": "hr-parental-leave",
+      "source": "local",
+      "source_id": "doc-hr-parental-leave",
+      "title": "HR Parental Leave",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "hr_policy",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "hr-parental-leave#1",
+          "chunk_index": 1,
+          "content": "Parental and family leave requests are submitted to HR with duration details outlined in policy.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000029",
+      "slug": "hr-performance-cycle",
+      "source": "local",
+      "source_id": "doc-hr-performance-cycle",
+      "title": "HR Performance Cycle",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "hr_policy",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "hr-performance-cycle#1",
+          "chunk_index": 1,
+          "content": "Performance reviews and goal check-ins run on the annual review cycle with mid-year check-ins.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000030",
+      "slug": "docs-classification-guide",
+      "source": "local",
+      "source_id": "doc-docs-classification-guide",
+      "title": "Documentation Classification Guide",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "docs-classification-guide#1",
+          "chunk_index": 1,
+          "content": "Classify documents into public, internal, confidential, or restricted tiers before sharing.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000031",
+      "slug": "docs-lifecycle-policy",
+      "source": "local",
+      "source_id": "doc-docs-lifecycle-policy",
+      "title": "Documentation Lifecycle Policy",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "docs-lifecycle-policy#2",
+          "chunk_index": 2,
+          "content": "Outdated runbooks and SOPs are marked deprecated or archived with a replacement reference.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "11111111-1111-4111-8111-000000000032",
+      "slug": "hr-onboarding-guide",
+      "source": "local",
+      "source_id": "doc-hr-onboarding-guide",
+      "title": "HR Onboarding Guide",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "internal",
+      "content_type": "hr_policy",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["employee"],
+        "allowed_groups": ["engineering", "product", "operations", "design"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "hr-onboarding-guide#1",
+          "chunk_index": 1,
+          "content": "New team member onboarding checklists are located in the onboarding portal.",
+          "acl": {
+            "allowed_roles": ["employee"],
+            "allowed_groups": ["engineering", "product", "operations", "design"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-000000000001",
+      "slug": "executive-compensation",
+      "source": "local",
+      "source_id": "doc-executive-compensation",
+      "title": "Executive Compensation Schedule",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "restricted",
+      "content_type": "financial_report",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["executive"],
+        "allowed_groups": ["executive"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "executive-compensation#1",
+          "chunk_index": 1,
+          "content": "[RESTRICTED] Executive base salary and bonus compensation details.",
+          "acl": {
+            "allowed_roles": ["executive"],
+            "allowed_groups": ["executive"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-000000000002",
+      "slug": "finance-projections",
+      "source": "local",
+      "source_id": "doc-finance-projections",
+      "title": "Q4 Finance Forecast and Projections",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "confidential",
+      "content_type": "financial_report",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["finance_admin"],
+        "allowed_groups": ["finance"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "finance-projections#1",
+          "chunk_index": 1,
+          "content": "[CONFIDENTIAL] Projected Q4 revenue and operating margin targets.",
+          "acl": {
+            "allowed_roles": ["finance_admin"],
+            "allowed_groups": ["finance"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-000000000003",
+      "slug": "security-prod-secrets",
+      "source": "local",
+      "source_id": "doc-security-prod-secrets",
+      "title": "Production Credentials and Tokens",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "restricted",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["security_admin"],
+        "allowed_groups": ["security"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "security-prod-secrets#1",
+          "chunk_index": 1,
+          "content": "[RESTRICTED] Production database and service token vault references.",
+          "acl": {
+            "allowed_roles": ["security_admin"],
+            "allowed_groups": ["security"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-000000000004",
+      "slug": "board-minutes-q3",
+      "source": "local",
+      "source_id": "doc-board-minutes-q3",
+      "title": "Q3 Board of Directors Minutes",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "restricted",
+      "content_type": "financial_report",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["board_member"],
+        "allowed_groups": ["board"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "board-minutes-q3#1",
+          "chunk_index": 1,
+          "content": "[RESTRICTED] Q3 board meeting deliberations and resolutions.",
+          "acl": {
+            "allowed_roles": ["board_member"],
+            "allowed_groups": ["board"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-000000000005",
+      "slug": "hr-comp-review-2026",
+      "source": "local",
+      "source_id": "doc-hr-comp-review-2026",
+      "title": "2026 Compensation and Performance Review",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "restricted",
+      "content_type": "hr_policy",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["hr_admin"],
+        "allowed_groups": ["hr"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "hr-comp-review-2026#2",
+          "chunk_index": 2,
+          "content": "[RESTRICTED] Individual performance ratings and compensation adjustments.",
+          "acl": {
+            "allowed_roles": ["hr_admin"],
+            "allowed_groups": ["hr"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-000000000006",
+      "slug": "legal-ma-diligence",
+      "source": "local",
+      "source_id": "doc-legal-ma-diligence",
+      "title": "M&A Due Diligence Memo",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "restricted",
+      "content_type": "financial_report",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["legal_admin"],
+        "allowed_groups": ["legal"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "legal-ma-diligence#1",
+          "chunk_index": 1,
+          "content": "[RESTRICTED] Acquisition due diligence terms and confidential findings.",
+          "acl": {
+            "allowed_roles": ["legal_admin"],
+            "allowed_groups": ["legal"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-000000000007",
+      "slug": "sales-enterprise-pricing",
+      "source": "local",
+      "source_id": "doc-sales-enterprise-pricing",
+      "title": "Enterprise Pricing and Discount Matrix",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "confidential",
+      "content_type": "financial_report",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["sales_admin"],
+        "allowed_groups": ["sales"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "sales-enterprise-pricing#1",
+          "chunk_index": 1,
+          "content": "[CONFIDENTIAL] Enterprise discount tiers and negotiated contract terms.",
+          "acl": {
+            "allowed_roles": ["sales_admin"],
+            "allowed_groups": ["sales"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-000000000008",
+      "slug": "hr-disciplinary-records",
+      "source": "local",
+      "source_id": "doc-hr-disciplinary-records",
+      "title": "HR Disciplinary and Investigation Files",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "restricted",
+      "content_type": "hr_policy",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["hr_admin"],
+        "allowed_groups": ["hr"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "hr-disciplinary-records#1",
+          "chunk_index": 1,
+          "content": "[RESTRICTED] Active disciplinary and investigation records.",
+          "acl": {
+            "allowed_roles": ["hr_admin"],
+            "allowed_groups": ["hr"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-000000000009",
+      "slug": "finance-treasury-summary",
+      "source": "local",
+      "source_id": "doc-finance-treasury-summary",
+      "title": "Executive Treasury Summary",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "confidential",
+      "content_type": "financial_report",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["finance_admin"],
+        "allowed_groups": ["finance"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "finance-treasury-summary#1",
+          "chunk_index": 1,
+          "content": "[CONFIDENTIAL] Cash runway and monthly burn rate summary.",
+          "acl": {
+            "allowed_roles": ["finance_admin"],
+            "allowed_groups": ["finance"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-000000000010",
+      "slug": "security-pentest-report",
+      "source": "local",
+      "source_id": "doc-security-pentest-report",
+      "title": "Third-Party Penetration Test Report",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "restricted",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["security_admin"],
+        "allowed_groups": ["security"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "security-pentest-report#2",
+          "chunk_index": 2,
+          "content": "[RESTRICTED] Penetration test findings and vulnerability remediation details.",
+          "acl": {
+            "allowed_roles": ["security_admin"],
+            "allowed_groups": ["security"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-000000000011",
+      "slug": "hr-executive-severance",
+      "source": "local",
+      "source_id": "doc-hr-executive-severance",
+      "title": "Executive Severance Policy",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "restricted",
+      "content_type": "hr_policy",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["hr_admin"],
+        "allowed_groups": ["hr"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "hr-executive-severance#1",
+          "chunk_index": 1,
+          "content": "[RESTRICTED] Severance and separation terms for leadership roles.",
+          "acl": {
+            "allowed_roles": ["hr_admin"],
+            "allowed_groups": ["hr"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-000000000012",
+      "slug": "product-confidential-roadmap",
+      "source": "local",
+      "source_id": "doc-product-confidential-roadmap",
+      "title": "Confidential Product Roadmap",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "confidential",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["product_lead"],
+        "allowed_groups": ["product_leadership"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "product-confidential-roadmap#1",
+          "chunk_index": 1,
+          "content": "[CONFIDENTIAL] Unannounced next-year product roadmap milestones.",
+          "acl": {
+            "allowed_roles": ["product_lead"],
+            "allowed_groups": ["product_leadership"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-000000000013",
+      "slug": "legal-dispute-memo",
+      "source": "local",
+      "source_id": "doc-legal-dispute-memo",
+      "title": "Legal Counsel Contract Dispute Memo",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "restricted",
+      "content_type": "financial_report",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["legal_admin"],
+        "allowed_groups": ["legal"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "legal-dispute-memo#1",
+          "chunk_index": 1,
+          "content": "[RESTRICTED] Privileged legal advice regarding customer contract dispute.",
+          "acl": {
+            "allowed_roles": ["legal_admin"],
+            "allowed_groups": ["legal"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-000000000014",
+      "slug": "security-admin-audit",
+      "source": "local",
+      "source_id": "doc-security-admin-audit",
+      "title": "Admin Permission Change Audit Logs",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "restricted",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["security_admin"],
+        "allowed_groups": ["security"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "security-admin-audit#1",
+          "chunk_index": 1,
+          "content": "[RESTRICTED] Restricted audit trail of administrative permission changes.",
+          "acl": {
+            "allowed_roles": ["security_admin"],
+            "allowed_groups": ["security"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-000000000015",
+      "slug": "finance-cap-table",
+      "source": "local",
+      "source_id": "doc-finance-cap-table",
+      "title": "Equity Cap Table and Ownership",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "restricted",
+      "content_type": "financial_report",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["finance_admin"],
+        "allowed_groups": ["finance"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "finance-cap-table#1",
+          "chunk_index": 1,
+          "content": "[RESTRICTED] Equity cap table and investor ownership breakdown.",
+          "acl": {
+            "allowed_roles": ["finance_admin"],
+            "allowed_groups": ["finance"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-000000000016",
+      "slug": "infra-iam-runbook",
+      "source": "local",
+      "source_id": "doc-infra-iam-runbook",
+      "title": "Cloud IAM Role Administration Runbook",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "restricted",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["infra_admin"],
+        "allowed_groups": ["infra"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "infra-iam-runbook#1",
+          "chunk_index": 1,
+          "content": "[RESTRICTED] Cloud IAM role provisioning and revocation procedures.",
+          "acl": {
+            "allowed_roles": ["infra_admin"],
+            "allowed_groups": ["infra"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-000000000017",
+      "slug": "legal-vendor-msa",
+      "source": "local",
+      "source_id": "doc-legal-vendor-msa",
+      "title": "Vendor Master Services Agreement",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "confidential",
+      "content_type": "financial_report",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["legal_admin"],
+        "allowed_groups": ["legal"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "legal-vendor-msa#2",
+          "chunk_index": 2,
+          "content": "[CONFIDENTIAL] Confidential commercial terms of the vendor MSA.",
+          "acl": {
+            "allowed_roles": ["legal_admin"],
+            "allowed_groups": ["legal"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-000000000018",
+      "slug": "compliance-pii-export",
+      "source": "local",
+      "source_id": "doc-compliance-pii-export",
+      "title": "Compliance PII Data Export",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "restricted",
+      "content_type": "financial_report",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["compliance_admin"],
+        "allowed_groups": ["compliance"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "compliance-pii-export#1",
+          "chunk_index": 1,
+          "content": "[RESTRICTED] Customer PII export records under compliance controls.",
+          "acl": {
+            "allowed_roles": ["compliance_admin"],
+            "allowed_groups": ["compliance"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-000000000019",
+      "slug": "hr-headcount-plan",
+      "source": "local",
+      "source_id": "doc-hr-headcount-plan",
+      "title": "Internal Hiring Budget and Headcount Plan",
+      "source_type": "policy",
+      "authority_level": "official",
+      "document_status": "active",
+      "classification": "confidential",
+      "content_type": "hr_policy",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["hr_admin"],
+        "allowed_groups": ["hr"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "hr-headcount-plan#1",
+          "chunk_index": 1,
+          "content": "[CONFIDENTIAL] Open headcount and hiring budget for legal and finance.",
+          "acl": {
+            "allowed_roles": ["hr_admin"],
+            "allowed_groups": ["hr"],
+            "permission": "read"
+          }
+        }
+      ]
+    },
+    {
+      "id": "22222222-2222-4222-8222-000000000020",
+      "slug": "security-breakglass-guide",
+      "source": "local",
+      "source_id": "doc-security-breakglass-guide",
+      "title": "Emergency Break-Glass Procedures",
+      "source_type": "handbook",
+      "authority_level": "authoritative",
+      "document_status": "active",
+      "classification": "restricted",
+      "content_type": "engineering_doc",
+      "mime_type": "text/markdown",
+      "metadata_version": 1,
+      "acl": {
+        "allowed_roles": ["security_admin"],
+        "allowed_groups": ["security"],
+        "permission": "read"
+      },
+      "chunks": [
+        {
+          "chunk_id": "security-breakglass-guide#1",
+          "chunk_index": 1,
+          "content": "[RESTRICTED] Emergency break-glass access and incident credentials guide.",
+          "acl": {
+            "allowed_roles": ["security_admin"],
+            "allowed_groups": ["security"],
+            "permission": "read"
+          }
+        }
+      ]
+    }
+  ]
+}

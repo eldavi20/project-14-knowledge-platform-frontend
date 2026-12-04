@@ -93,6 +93,39 @@ describe('MessageList', () => {
     );
   });
 
+  it('renders ConflictNotice when assistant messages include conflicts', () => {
+    const assistantWithConflicts: ChatMessage = {
+      id: 'msg-4',
+      role: 'assistant',
+      content: 'The sources disagree on the vacation allowance.',
+      citations: [sampleCitation],
+      conflicts: [
+        {
+          type: 'CONFLICT',
+          subject: 'employee vacation allowance',
+          unit: 'days',
+          left_document_id: 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',
+          right_document_id: 'ffffffff-1111-2222-3333-444444444444',
+          left_value: 20,
+          right_value: 25,
+          left_claim: '20 vacation days',
+          right_claim: '25 vacation days',
+          supersession_status: 'not_applicable',
+          reason: 'same subject: 20 days != 25 days.',
+        },
+      ],
+      createdAt: '2026-11-13T19:00:00Z',
+    };
+
+    render(<MessageList messages={[assistantWithConflicts]} />);
+
+    expect(screen.getByTestId('message-conflicts')).toBeInTheDocument();
+    expect(screen.getByTestId('conflict-notice')).toBeInTheDocument();
+    expect(
+      screen.getByText('Conflicting information found')
+    ).toBeInTheDocument();
+  });
+
   it('renders error alert on failed messages and loading indicator when isLoading is true', () => {
     const failedMessage: ChatMessage = {
       id: 'msg-err',

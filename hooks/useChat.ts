@@ -58,6 +58,7 @@ export function useChat(options?: UseChatOptions) {
           role: 'assistant',
           content: response.content,
           citations: response.citations,
+          conflicts: response.conflicts,
           createdAt: response.created_at,
         };
 

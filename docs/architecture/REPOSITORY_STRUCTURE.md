@@ -2,7 +2,7 @@
 
 **Project:** SER 401 — Project 14: Permission-Aware Knowledge Agent
 
-**Date:** November 20, 2026 (Last Modified)
+**Date:** December 2, 2026 (Last Modified)
 
 **Purpose:** Complete repository structure for the project, accurately reflecting the two-database architecture.
 
@@ -38,9 +38,23 @@ project-14-knowledge-platform-frontend/
 │   └── page.tsx
 ├── components/
 │   ├── admin/
+│   │   ├── AdminEmptyState.tsx
+│   │   ├── AdminErrorBoundary.tsx
+│   │   ├── AdminErrorState.tsx
+│   │   ├── AdminLoadingState.tsx
 │   │   ├── AuditLog.tsx
 │   │   ├── DocumentList.tsx
 │   │   └── MetricsDashboard.tsx
+│   ├── auth/
+│   │   └── UserSwitcher.tsx
+│   ├── chat/
+│   │   ├── ChatInput.tsx
+│   │   ├── ChunkCard.tsx
+│   │   ├── CitationLink.tsx
+│   │   ├── FreshnessBadge.tsx
+│   │   ├── FreshnessWarning.tsx
+│   │   ├── MessageList.tsx
+│   │   └── SourcePanel.tsx
 │   ├── ui/
 │   │   ├── button.tsx
 │   │   ├── card.tsx
@@ -54,6 +68,7 @@ project-14-knowledge-platform-frontend/
 │   │   ├── DATABASE_QUERIES.md
 │   │   └── REPOSITORY_STRUCTURE.md
 │   ├── development/
+│   │   ├── DOCUMENTATION_STYLE.md
 │   │   ├── auth.md
 │   │   ├── ci.md
 │   │   └── git-workflow.md
@@ -79,16 +94,37 @@ project-14-knowledge-platform-frontend/
 │   │   └── RETRIEVAL_AUDIT.md
 │   └── START_HERE.md
 ├── e2e/
-│   └── auth.spec.ts
+│   ├── auth.spec.ts
+│   └── freshness-warning.spec.ts
 ├── hooks/
-│   └── useAuth.ts
+│   ├── useAuth.ts
+│   └── useChat.ts
 ├── lib/
+│   ├── admin.ts
 │   ├── api.ts
+│   ├── chat.ts
 │   ├── supabase.ts
 │   └── utils.ts
 ├── tests/
+│   ├── components/
+│   │   ├── AdminStates.test.tsx
+│   │   ├── AuditLog.test.tsx
+│   │   ├── ChatInput.test.tsx
+│   │   ├── ChunkCard.test.tsx
+│   │   ├── CitationLink.test.tsx
+│   │   ├── DocumentList.test.tsx
+│   │   ├── FreshnessWarning.test.tsx
+│   │   ├── MessageList.test.tsx
+│   │   ├── SourcePanel.test.tsx
+│   │   └── UserSwitcher.test.tsx
 │   ├── hooks/
-│   │   └── useAuth.test.ts
+│   │   ├── useAuth.test.ts
+│   │   └── useChat.test.ts
+│   ├── pages/
+│   │   └── ChatPage.test.tsx
+├── types/
+│   ├── admin.ts
+│   └── chat.ts
 ├── utils/
 │   ├── supabase/
 │   │   ├── client.ts

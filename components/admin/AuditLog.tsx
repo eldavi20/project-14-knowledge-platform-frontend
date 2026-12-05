@@ -227,8 +227,9 @@ export function AuditLog({ pageSize = DEFAULT_PAGE_LIMIT }: AuditLogProps = {}) 
                   <td className="px-4 py-3.5 whitespace-nowrap text-sm">
                     <div className="flex items-center gap-2">
                       <code
+                        data-testid="audit-query-hash"
                         title={entry.query_hash}
-                        className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-xs text-gray-700"
+                        className="cursor-help rounded bg-gray-100 px-1.5 py-0.5 font-mono text-xs text-gray-700"
                       >
                         {truncateHash(entry.query_hash)}
                       </code>

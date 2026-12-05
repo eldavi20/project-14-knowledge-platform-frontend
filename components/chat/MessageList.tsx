@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { CitationLink } from '@/components/chat/CitationLink';
 import { ChunkCard } from '@/components/chat/ChunkCard';
+import { FreshnessWarning } from '@/components/chat/FreshnessWarning';
 import { cn } from '@/lib/utils';
 import type { ChatMessage } from '@/types/chat';
 
@@ -106,6 +107,7 @@ export function MessageList({
         <>
           {messages.map((message) => {
             const isUser = message.role === 'user';
+            const warnings = !isUser && Array.isArray(message.warnings) ? message.warnings : [];
             const hasCitations =
               !isUser && Array.isArray(message.citations) && message.citations.length > 0;
             const hasNoCitations =
@@ -159,6 +161,8 @@ export function MessageList({
                     <p className="whitespace-pre-wrap">
                       {renderMessageContent(message)}
                     </p>
+
+                    {!isUser && <FreshnessWarning warnings={warnings} />}
 
                     {message.error && (
                       <div

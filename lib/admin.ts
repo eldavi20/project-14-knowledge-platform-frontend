@@ -2,6 +2,7 @@ import { apiClient } from '@/lib/api';
 import type {
   AdminAuditLogListResponse,
   AdminDocumentListResponse,
+  AdminMetricsResponse,
 } from '@/types/admin';
 
 export async function fetchAdminDocuments(): Promise<AdminDocumentListResponse> {
@@ -26,4 +27,8 @@ export async function fetchAdminAuditLogs(params?: {
     : '/api/admin/audit-logs';
 
   return apiClient<AdminAuditLogListResponse>(endpoint);
+}
+
+export async function fetchAdminMetrics(): Promise<AdminMetricsResponse> {
+  return apiClient<AdminMetricsResponse>('/api/admin/metrics');
 }

@@ -2,11 +2,31 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useChat } from '@/hooks/useChat';
 import { apiClient } from '@/lib/api';
+import { streamChatMessage } from '@/lib/chat';
 import type { ChatMessageResponse } from '@/types/chat';
+
+vi.mock('@/lib/supabase', () => ({
+  createClient: vi.fn(() => ({
+    auth: {
+      getSession: vi.fn().mockResolvedValue({
+        data: { session: null },
+        error: null,
+      }),
+    },
+  })),
+}));
 
 vi.mock('@/lib/api', () => ({
   apiClient: vi.fn(),
 }));
+
+vi.mock('@/lib/chat', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/chat')>();
+  return {
+    ...actual,
+    streamChatMessage: vi.fn(),
+  };
+});
 
 const sampleResponse: ChatMessageResponse = {
   message_id: '22222222-3333-4444-5555-666666666666',
@@ -23,6 +43,7 @@ const sampleResponse: ChatMessageResponse = {
       metadata: {},
     },
   ],
+  warnings: [],
   created_at: '2026-11-17T18:00:00Z',
 };
 
@@ -45,14 +66,14 @@ describe('useChat', () => {
 
   it('appends optimistic user message, posts to /chat/, and appends assistant response with citations', async () => {
     let resolveRequest: (value: ChatMessageResponse) => void;
-    (apiClient as ReturnType<typeof vi.fn>).mockImplementationOnce(
+    vi.mocked(apiClient).mockImplementationOnce(
       () =>
         new Promise<ChatMessageResponse>((resolve) => {
           resolveRequest = resolve;
         })
     );
 
-    const { result } = renderHook(() => useChat({ initialTopK: 4 }));
+    const { result } = renderHook(() => useChat({ initialTopK: 4, stream: false }));
     await waitFor(() => {
       expect(result.current.sessionId).toBeTruthy();
     });
@@ -63,7 +84,6 @@ describe('useChat', () => {
       pendingSend = result.current.sendMessage('  What is the vacation policy?  ');
     });
 
-    // Optimistic user message and loading state immediately visible
     expect(result.current.isLoading).toBe(true);
     expect(result.current.messages).toHaveLength(1);
     expect(result.current.messages[0]).toMatchObject({
@@ -94,12 +114,91 @@ describe('useChat', () => {
       role: 'assistant',
       content: sampleResponse.content,
       citations: sampleResponse.citations,
+      warnings: [],
       createdAt: sampleResponse.created_at,
     });
   });
 
+  it('populates warnings from non-streaming chat response', async () => {
+    vi.mocked(apiClient).mockResolvedValueOnce({
+      ...sampleResponse,
+      warnings: [
+        {
+          type: 'stale_source',
+          message: 'Source is older than the freshness threshold.',
+          document_id: 'cccccccc-4444-5555-6666-dddddddddddd',
+          tier: 'stale',
+          age_days: 540,
+        },
+      ],
+    });
+
+    const { result } = renderHook(() => useChat({ stream: false }));
+
+    await act(async () => {
+      await result.current.sendMessage('Check vacation policy');
+    });
+
+    await waitFor(() => {
+      expect(result.current.messages).toHaveLength(2);
+    });
+
+    expect(result.current.messages[1].warnings).toEqual([
+      {
+        type: 'stale_source',
+        message: 'Source is older than the freshness threshold.',
+        document_id: 'cccccccc-4444-5555-6666-dddddddddddd',
+        tier: 'stale',
+        age_days: 540,
+      },
+    ]);
+  });
+
+  it('updates warnings from SSE warnings event during streaming', async () => {
+    vi.mocked(streamChatMessage).mockImplementationOnce(
+      async (_payload, onEvent) => {
+        onEvent({ type: 'start', message_id: 'stream-msg-1' });
+        await Promise.resolve();
+        onEvent({ type: 'token', delta: 'Streamed response.' });
+        await Promise.resolve();
+        onEvent({
+          type: 'warnings',
+          warnings: [
+            {
+              type: 'source_changed_after_sync',
+              message: 'Document changed after last index sync.',
+              document_id: 'cccccccc-4444-5555-6666-dddddddddddd',
+              sync_age_days: 7,
+            },
+          ],
+        });
+        await Promise.resolve();
+        onEvent({ type: 'done', message_id: 'stream-msg-1' });
+      }
+    );
+
+    const { result } = renderHook(() => useChat({ stream: true }));
+
+    await act(async () => {
+      await result.current.sendMessage('Streamed question');
+    });
+
+    await waitFor(() => {
+      expect(result.current.messages).toHaveLength(2);
+      expect(result.current.messages[1].content).toBe('Streamed response.');
+      expect(result.current.messages[1].warnings).toEqual([
+        {
+          type: 'source_changed_after_sync',
+          message: 'Document changed after last index sync.',
+          document_id: 'cccccccc-4444-5555-6666-dddddddddddd',
+          sync_age_days: 7,
+        },
+      ]);
+    });
+  });
+
   it('ignores empty and whitespace-only messages without calling apiClient', async () => {
-    const { result } = renderHook(() => useChat());
+    const { result } = renderHook(() => useChat({ stream: false }));
 
     await act(async () => {
       await result.current.sendMessage('');
@@ -113,11 +212,11 @@ describe('useChat', () => {
   });
 
   it('captures API errors (403 / 503) in error state and appends an inline error message', async () => {
-    (apiClient as ReturnType<typeof vi.fn>)
+    vi.mocked(apiClient)
       .mockRejectedValueOnce(new Error('User profile not found or inactive.'))
       .mockRejectedValueOnce(new Error('Retrieval service temporarily unavailable.'));
 
-    const { result } = renderHook(() => useChat());
+    const { result } = renderHook(() => useChat({ stream: false }));
 
     await act(async () => {
       await result.current.sendMessage('Restricted query');
@@ -144,11 +243,9 @@ describe('useChat', () => {
   });
 
   it('resets messages, clears error, and rotates sessionId on resetSession', async () => {
-    (apiClient as ReturnType<typeof vi.fn>).mockRejectedValueOnce(
-      new Error('Access denied')
-    );
+    vi.mocked(apiClient).mockRejectedValueOnce(new Error('Access denied'));
 
-    const { result } = renderHook(() => useChat());
+    const { result } = renderHook(() => useChat({ stream: false }));
     await waitFor(() => {
       expect(result.current.sessionId).toBeTruthy();
     });

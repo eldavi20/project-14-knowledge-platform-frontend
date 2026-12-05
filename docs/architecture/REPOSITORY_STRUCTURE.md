@@ -61,6 +61,9 @@ project-14-knowledge-platform-frontend/
 │   │   ├── form.tsx
 │   │   ├── input.tsx
 │   │   └── label.tsx
+├── data/
+│   ├── evaluation/
+│   │   └── golden_dataset.json
 ├── docs/
 │   ├── architecture/
 │   │   ├── DATABASE_MIGRATIONS.md

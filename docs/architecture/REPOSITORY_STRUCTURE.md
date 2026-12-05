@@ -64,6 +64,8 @@ project-14-knowledge-platform-frontend/
 ├── data/
 │   ├── evaluation/
 │   │   └── golden_dataset.json
+│   ├── fixtures/
+│   │   └── mock_users.json
 ├── docs/
 │   ├── architecture/
 │   │   ├── DATABASE_MIGRATIONS.md

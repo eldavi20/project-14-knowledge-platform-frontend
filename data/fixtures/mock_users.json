@@ -1,0 +1,100 @@
+{
+  "users": [
+    {
+      "id": "user-employee-01",
+      "user_id": 101,
+      "username": "employee01",
+      "email": "employee01@example.com",
+      "full_name": "Alex Rivera",
+      "department": "engineering",
+      "access_level": "employee",
+      "roles": ["employee"],
+      "groups": ["engineering"],
+      "is_active": true
+    },
+    {
+      "id": "user-employee-02",
+      "user_id": 102,
+      "username": "employee02",
+      "email": "employee02@example.com",
+      "full_name": "Jordan Chen",
+      "department": "product",
+      "access_level": "employee",
+      "roles": ["employee"],
+      "groups": ["product"],
+      "is_active": true
+    },
+    {
+      "id": "user-employee-03",
+      "user_id": 103,
+      "username": "employee03",
+      "email": "employee03@example.com",
+      "full_name": "Morgan Patel",
+      "department": "operations",
+      "access_level": "employee",
+      "roles": ["employee"],
+      "groups": ["operations"],
+      "is_active": true
+    },
+    {
+      "id": "user-employee-04",
+      "user_id": 104,
+      "username": "employee04",
+      "email": "employee04@example.com",
+      "full_name": "Taylor Brooks",
+      "department": "design",
+      "access_level": "employee",
+      "roles": ["employee"],
+      "groups": ["design"],
+      "is_active": true
+    },
+    {
+      "id": "user-intern-01",
+      "user_id": 201,
+      "username": "intern01",
+      "email": "intern01@example.com",
+      "full_name": "Casey Kim",
+      "department": "engineering",
+      "access_level": "intern",
+      "roles": ["intern"],
+      "groups": ["engineering"],
+      "is_active": true
+    },
+    {
+      "id": "user-intern-02",
+      "user_id": 202,
+      "username": "intern02",
+      "email": "intern02@example.com",
+      "full_name": "Riley Nguyen",
+      "department": "product",
+      "access_level": "intern",
+      "roles": ["intern"],
+      "groups": ["product"],
+      "is_active": true
+    },
+    {
+      "id": "user-contractor-01",
+      "user_id": 301,
+      "username": "contractor01",
+      "email": "contractor01@example.com",
+      "full_name": "Samira Haddad",
+      "department": "design",
+      "access_level": "contractor",
+      "roles": ["contractor"],
+      "groups": ["design"],
+      "is_active": true
+    },
+    {
+      "id": "user-contractor-02",
+      "user_id": 302,
+      "username": "contractor02",
+      "email": "contractor02@example.com",
+      "full_name": "Devon Alvarez",
+      "department": "engineering",
+      "access_level": "contractor",
+      "roles": ["contractor"],
+      "groups": ["engineering"],
+      "is_active": true
+    }
+  ]
+}

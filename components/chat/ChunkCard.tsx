@@ -8,6 +8,8 @@ import {
   Hash,
   ShieldCheck,
 } from 'lucide-react';
+import { FreshnessBadge } from '@/components/chat/FreshnessBadge';
+import type { FreshnessWarningType } from '@/components/chat/FreshnessWarning';
 import {
   Card,
   CardContent,
@@ -70,6 +72,38 @@ function extractMetadataTags(
   return tags;
 }
 
+function extractFreshnessMeta(metadata?: Record<string, unknown>): {
+  tier?: string | null;
+  warningType?: FreshnessWarningType | null;
+  ageDays?: number | null;
+} {
+  if (!metadata || typeof metadata !== 'object') {
+    return {};
+  }
+
+  const rawTier =
+    typeof metadata.freshness === 'string'
+      ? metadata.freshness
+      : typeof metadata.tier === 'string'
+        ? metadata.tier
+        : null;
+
+  const rawWarningType =
+    typeof metadata.warning_type === 'string'
+      ? (metadata.warning_type as FreshnessWarningType)
+      : null;
+
+  const rawAge = metadata.age_days;
+  const ageDays =
+    typeof rawAge === 'number' && Number.isFinite(rawAge) ? rawAge : null;
+
+  return {
+    tier: rawTier,
+    warningType: rawWarningType,
+    ageDays,
+  };
+}
+
 export function ChunkCard({
   chunk,
   index,
@@ -85,6 +119,7 @@ export function ChunkCard({
       : chunk.content;
 
   const metadataTags = extractMetadataTags(chunk.metadata);
+  const freshness = extractFreshnessMeta(chunk.metadata);
 
   return (
     <Card
@@ -110,13 +145,20 @@ export function ChunkCard({
               {chunk.document_title}
             </CardTitle>
           </div>
-          <span
-            data-testid="chunk-score"
-            aria-label={`Similarity score ${formatScorePercent(chunk.score)}`}
-            className="inline-flex shrink-0 items-center rounded-full border border-border bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground"
-          >
-            {formatScorePercent(chunk.score)}
-          </span>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <FreshnessBadge
+              tier={freshness.tier}
+              warningType={freshness.warningType}
+              ageDays={freshness.ageDays}
+            />
+            <span
+              data-testid="chunk-score"
+              aria-label={`Similarity score ${formatScorePercent(chunk.score)}`}
+              className="inline-flex shrink-0 items-center rounded-full border border-border bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground"
+            >
+              {formatScorePercent(chunk.score)}
+            </span>
+          </div>
         </div>
 
         <CardDescription className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">

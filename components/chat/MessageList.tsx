@@ -9,7 +9,9 @@ import {
   ShieldAlert,
   User,
 } from 'lucide-react';
+import { CitationLink } from '@/components/chat/CitationLink';
 import { ChunkCard } from '@/components/chat/ChunkCard';
+import { FreshnessWarning } from '@/components/chat/FreshnessWarning';
 import { cn } from '@/lib/utils';
 import type { ChatMessage } from '@/types/chat';
 
@@ -27,6 +29,38 @@ function formatTimestamp(isoString: string): string {
     return isoString;
   }
   return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+function renderMessageContent(message: ChatMessage) {
+  const citations = message.citations ?? [];
+  const parts = message.content.split(/(\[\d+\])/g);
+
+  if (parts.length === 1) {
+    return message.content;
+  }
+
+  return parts.map((part, partIndex) => {
+    const match = /^\[(\d+)\]$/.exec(part);
+    if (!match) {
+      return <React.Fragment key={partIndex}>{part}</React.Fragment>;
+    }
+
+    const citationIndex = Number(match[1]) - 1;
+    const citation = citations[citationIndex];
+    if (!citation) {
+      return <React.Fragment key={partIndex}>{part}</React.Fragment>;
+    }
+
+    const targetId = `citation-${message.id}-${citationIndex + 1}`;
+    return (
+      <CitationLink
+        key={partIndex}
+        citation={citation}
+        index={citationIndex}
+        href={`#${targetId}`}
+      />
+    );
+  });
 }
 
 export function MessageList({
@@ -73,6 +107,7 @@ export function MessageList({
         <>
           {messages.map((message) => {
             const isUser = message.role === 'user';
+            const warnings = !isUser && Array.isArray(message.warnings) ? message.warnings : [];
             const hasCitations =
               !isUser && Array.isArray(message.citations) && message.citations.length > 0;
             const hasNoCitations =
@@ -123,7 +158,11 @@ export function MessageList({
                         : 'border border-border bg-card text-card-foreground'
                     )}
                   >
-                    <p className="whitespace-pre-wrap">{message.content}</p>
+                    <p className="whitespace-pre-wrap">
+                      {renderMessageContent(message)}
+                    </p>
+
+                    {!isUser && <FreshnessWarning warnings={warnings} />}
 
                     {message.error && (
                       <div
@@ -151,11 +190,14 @@ export function MessageList({
                       </p>
                       <div className="flex flex-col gap-2">
                         {message.citations!.map((citation, idx) => (
-                          <ChunkCard
+                          <div
                             key={citation.chunk_id}
-                            chunk={citation}
-                            index={idx}
-                          />
+                            id={`citation-${message.id}-${idx + 1}`}
+                            tabIndex={-1}
+                            className="scroll-mt-4 focus-visible:outline-none"
+                          >
+                            <ChunkCard chunk={citation} index={idx} />
+                          </div>
                         ))}
                       </div>
                     </section>

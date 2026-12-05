@@ -1,15 +1,21 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { createSessionId, sendChatMessage } from '@/lib/chat';
+import {
+  createSessionId,
+  sendChatMessage,
+  streamChatMessage,
+} from '@/lib/chat';
 import type { ChatMessage } from '@/types/chat';
 
 export interface UseChatOptions {
   initialTopK?: number;
+  stream?: boolean;
 }
 
 export function useChat(options?: UseChatOptions) {
   const initialTopK = options?.initialTopK;
+  const useStream = options?.stream ?? true;
 
   const [sessionId, setSessionId] = useState<string>('');
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -46,42 +52,147 @@ export function useChat(options?: UseChatOptions) {
       setIsLoading(true);
       setError(null);
 
+      const requestPayload = {
+        session_id: activeSessionId,
+        content: trimmed,
+        ...(initialTopK !== undefined ? { top_k: initialTopK } : {}),
+      };
+
+      let streamingMessageId: string | null = null;
+
       try {
-        const response = await sendChatMessage({
-          session_id: activeSessionId,
-          content: trimmed,
-          ...(initialTopK !== undefined ? { top_k: initialTopK } : {}),
+        if (!useStream) {
+          const response = await sendChatMessage(requestPayload);
+          const assistantMessage: ChatMessage = {
+            id: response.message_id,
+            role: 'assistant',
+            content: response.content,
+            citations: response.citations,
+            warnings: response.warnings ?? [],
+            createdAt: response.created_at,
+          };
+          setMessages((prev) => [...prev, assistantMessage]);
+          return;
+        }
+
+        const draftId = createSessionId();
+        streamingMessageId = draftId;
+        const draftCreatedAt = new Date().toISOString();
+
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: draftId,
+            role: 'assistant',
+            content: '',
+            citations: [],
+            warnings: [],
+            createdAt: draftCreatedAt,
+          },
+        ]);
+
+        await streamChatMessage(requestPayload, (event) => {
+          if (event.type === 'start') {
+            const previousId = streamingMessageId ?? draftId;
+            if (event.message_id) {
+              streamingMessageId = event.message_id;
+            }
+            setMessages((prev) =>
+              prev.map((msg) =>
+                msg.id === previousId
+                  ? {
+                      ...msg,
+                      id: streamingMessageId ?? msg.id,
+                      warnings: [],
+                    }
+                  : msg
+              )
+            );
+          } else if (event.type === 'token') {
+            setMessages((prev) =>
+              prev.map((msg) =>
+                msg.id === streamingMessageId
+                  ? { ...msg, content: msg.content + event.delta }
+                  : msg
+              )
+            );
+          } else if (event.type === 'citations') {
+            setMessages((prev) =>
+              prev.map((msg) =>
+                msg.id === streamingMessageId
+                  ? { ...msg, citations: event.citations }
+                  : msg
+              )
+            );
+          } else if (event.type === 'warnings') {
+            setMessages((prev) =>
+              prev.map((msg) =>
+                msg.id === streamingMessageId
+                  ? { ...msg, warnings: event.warnings }
+                  : msg
+              )
+            );
+          } else if (event.type === 'done') {
+            setMessages((prev) =>
+              prev.map((msg) =>
+                msg.id === streamingMessageId
+                  ? {
+                      ...msg,
+                      id: event.message_id ?? msg.id,
+                      createdAt: event.created_at ?? msg.createdAt,
+                    }
+                  : msg
+              )
+            );
+          } else if (event.type === 'error') {
+            setError(event.message);
+            setMessages((prev) =>
+              prev.map((msg) =>
+                msg.id === streamingMessageId
+                  ? { ...msg, error: event.message }
+                  : msg
+              )
+            );
+          }
         });
-
-        const assistantMessage: ChatMessage = {
-          id: response.message_id,
-          role: 'assistant',
-          content: response.content,
-          citations: response.citations,
-          createdAt: response.created_at,
-        };
-
-        setMessages((prev) => [...prev, assistantMessage]);
       } catch (err) {
         const errorMessage =
           err instanceof Error ? err.message : 'Unable to send chat message.';
         setError(errorMessage);
 
-        const failedMessage: ChatMessage = {
-          id: createSessionId(),
-          role: 'assistant',
-          content: 'Unable to retrieve a response for your query.',
-          citations: [],
-          createdAt: new Date().toISOString(),
-          error: errorMessage,
-        };
+        if (streamingMessageId) {
+          setMessages((prev) =>
+            prev.map((msg) =>
+              msg.id === streamingMessageId
+                ? {
+                    ...msg,
+                    content:
+                      msg.content.trim().length > 0
+                        ? msg.content
+                        : 'Unable to retrieve a response for your query.',
+                    error: errorMessage,
+                  }
+                : msg
+            )
+          );
+        } else {
+          const failedMessage: ChatMessage = {
+            id: createSessionId(),
+            role: 'assistant',
+            content: 'Unable to retrieve a response for your query.',
+            citations: [],
+            warnings: [],
+            createdAt: new Date().toISOString(),
+            error: errorMessage,
+          };
 
-        setMessages((prev) => [...prev, failedMessage]);
+          setMessages((prev) => [...prev, failedMessage]);
+        }
       } finally {
         setIsLoading(false);
       }
     },
-    [sessionId, initialTopK]
+    [sessionId, initialTopK, useStream]
   );
 
   const resetSession = useCallback(() => {
